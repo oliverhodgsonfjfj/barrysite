@@ -305,7 +305,7 @@ export const niches: Niche[] = [
       },
       {
         q: 'How much does a contractor accountant cost?',
-        a: [{ text: 'Our limited company plans are £99, £145 and £185 a month plus VAT, depending on your turnover and what you need. FreeAgent is included in all of them, and there are no hourly charges for questions.', link: { href: '/pricing', label: 'See what each plan includes' } }],
+        a: [{ text: 'Our limited company plans are £99, £145 and £195 a month plus VAT, depending on your turnover and what you need. FreeAgent is included in all of them, and there are no hourly charges for questions.', link: { href: '/pricing', label: 'See what each plan includes' } }],
       },
       {
         q: 'Do you work with contractors outside Bristol?',

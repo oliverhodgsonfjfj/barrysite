@@ -58,7 +58,7 @@ export const plans: Plan[] = [
     group: 'ltd',
     name: 'Ltd Tax Boost',
     scope: 'Up to £250K turnover',
-    fee: 185,
+    fee: 195,
     includes: [
       'Registration for taxes',
       'Confirmation Statement',
