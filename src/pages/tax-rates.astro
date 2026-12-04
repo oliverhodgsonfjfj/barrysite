@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import { taxYear, incomeTax, dividends, savings, nationalInsurance as ni, corporationTax as ct, capitalGains as cgt, vat, other } from '../data/taxRates';
+
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
+const higherStart = incomeTax.personalAllowance + incomeTax.basicBand;
+
+const title = `UK tax rates ${taxYear.label} | Focus Accountancy`;
+const description = `UK tax rates and allowances for ${taxYear.label}: income tax, dividends, National Insurance, corporation tax, capital gains and VAT, on one page.`;
+
+const tables: { id: string; title: string; note?: string; rows: [string, string][] }[] = [
+  {
+    id: 'income-tax',
+    title: 'Income tax',
+    note: 'England, Wales and Northern Ireland. Scotland sets its own income tax bands.',
+    rows: [
+      ['Personal allowance', gbp(incomeTax.personalAllowance)],
+      [`Basic rate (${gbp(incomeTax.personalAllowance + 1)} to ${gbp(higherStart)})`, pct(incomeTax.rates.basic)],
+      [`Higher rate (${gbp(higherStart + 1)} to ${gbp(incomeTax.additionalThreshold)})`, pct(incomeTax.rates.higher)],
+      [`Additional rate (over ${gbp(incomeTax.additionalThreshold)})`, pct(incomeTax.rates.additional)],
+      ['Personal allowance taper', `Falls by £1 for every £2 of income over ${gbp(incomeTax.taperStart)}`],
+    ],
+  },
+  {
+    id: 'dividends',
+    title: 'Dividends',
+    rows: [
+      ['Dividend allowance', gbp(dividends.allowance)],
+      ['Basic rate', pct(dividends.rates.basic)],
+      ['Higher rate', pct(dividends.rates.higher)],
+      ['Additional rate', pct(dividends.rates.additional)],
+    ],
+  },
+  {
+    id: 'savings',
+    title: 'Savings interest',
+    rows: [
+      ['Personal savings allowance: basic rate taxpayer', gbp(savings.personalSavingsAllowance.basic)],
+      ['Personal savings allowance: higher rate taxpayer', gbp(savings.personalSavingsAllowance.higher)],
+      ['Personal savings allowance: additional rate taxpayer', gbp(savings.personalSavingsAllowance.additional)],
+      ['Starting rate for savings (0%)', `Up to ${gbp(savings.startingRateBand)}, if your other income is under ${gbp(savings.startingRateLimit)}`],
+    ],
+  },
+  {
+    id: 'national-insurance',
+    title: 'National Insurance',
+    rows: [
+      [`Employees: earnings ${gbp(ni.employee.threshold)} to ${gbp(ni.employee.upperLimit)}`, pct(ni.employee.main)],
+      [`Employees: earnings over ${gbp(ni.employee.upperLimit)}`, pct(ni.employee.upper)],
+      [`Employers: earnings over ${gbp(ni.employer.threshold)}`, pct(ni.employer.rate)],
+      ['Employment Allowance (not for a company whose only employee is a director)', gbp(ni.employer.employmentAllowance)],
+      [`Self-employed (Class 4): profits ${gbp(ni.class4.lowerLimit)} to ${gbp(ni.class4.upperLimit)}`, pct(ni.class4.main)],
+      [`Self-employed (Class 4): profits over ${gbp(ni.class4.upperLimit)}`, pct(ni.class4.upper)],
+    ],
+  },
+  {
+    id: 'corporation-tax',
+    title: 'Corporation tax',
+    note: 'The limits are shared between associated companies and reduced for accounting periods shorter than 12 months.',
+    rows: [
+      [`Profits up to ${gbp(ct.lowerLimit)}`, pct(ct.smallProfitsRate)],
+      [`Profits ${gbp(ct.lowerLimit + 1)} to ${gbp(ct.upperLimit)}`, `${pct(ct.mainRate)} less marginal relief (26.5% on profit in this band)`],
+      [`Profits over ${gbp(ct.upperLimit)}`, pct(ct.mainRate)],
+    ],
+  },
+  {
+    id: 'capital-gains',
+    title: 'Capital gains tax',
+    rows: [
+      ['Annual exempt amount', gbp(cgt.annualExemptAmount)],
+      ['Basic rate taxpayers', pct(cgt.rates.basic)],
+      ['Higher and additional rate taxpayers', pct(cgt.rates.higher)],
+      ['Business Asset Disposal Relief', `${pct(cgt.badrRate)} on up to ${gbp(cgt.badrLifetimeLimit)} of lifetime gains`],
+    ],
+  },
+  {
+    id: 'vat',
+    title: 'VAT',
+    rows: [
+      ['Standard rate', pct(vat.standardRate)],
+      ['Reduced rate', pct(vat.reducedRate)],
+      ['Registration threshold (taxable turnover in any 12 months)', gbp(vat.registrationThreshold)],
+      ['Deregistration threshold', gbp(vat.deregistrationThreshold)],
+    ],
+  },
+  {
+    id: 'other',
+    title: 'Other allowances',
+    rows: [
+      ['ISA allowance', gbp(other.isaAllowance)],
+      ['Pension annual allowance', gbp(other.pensionAnnualAllowance)],
+      ['Inheritance tax nil-rate band', gbp(other.ihtNilRateBand)],
+      ['Inheritance tax residence nil-rate band', gbp(other.ihtResidenceNilRateBand)],
+    ],
+  },
+];
+---
+<Base title={title} description={description} current="/resources">
+  <PageHero
+    eyebrow="Tax rates"
+    title={`UK tax rates for ${taxYear.label}`}
+    intro={`The main rates and allowances for the tax year ${taxYear.span}, on one page.`}
+    compact
+  >
+    <p class="tr-jump">
+      {tables.map((t) => <a href={`#${t.id}`}>{t.title}</a>)}
+    </p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container guide" data-reveal>
+      <div class="tr">
+        {tables.map((t) => (
+          <section class="tr__block" id={t.id} aria-labelledby={`${t.id}-title`}>
+            <h2 id={`${t.id}-title`} class="tr__title">{t.title}</h2>
+            <table class="tr__table">
+              <tbody>
+                {t.rows.map(([label, value]) => (
+                  <tr><th scope="row">{label}</th><td>{value}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            {t.note && <p class="small muted">{t.note}</p>}
+          </section>
+        ))}
+        <p class="small muted">
+          These are the headline rates only and they don't cover every situation.
+          {taxYear.checkedBy && ` Checked by ${taxYear.checkedBy}, ${taxYear.checkedOn}.`}
+          {' '}Not sure how they apply to you? <a href={site.bookMeeting}>Book a free meeting</a>.
+        </p>
+      </div>
+      <aside class="guide__aside">
+        <div class="guide__card">
+          <p class="eyebrow">Free calculator</p>
+          <h2 class="guide__card-title">Sole trader or limited company?</h2>
+          <p class="small">Put in your yearly profit and see what you'd keep each way.</p>
+          <a class="btn" href="/limited-company-calculator">Open the calculator</a>
+          <p class="small muted guide__card-foot">or call <a href={site.phoneHref}>{site.phone}</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tr-jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 1.25rem 0 0; }
+  .tr-jump a { font-weight: 600; }
+  .tr { display: grid; gap: 2.5rem; min-width: 0; }
+  .tr__block { scroll-margin-top: 6rem; }
+  .tr__title { margin: 0 0 0.75rem; font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+  .tr__table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .tr__table th, .tr__table td { padding: 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .tr__table th { font-weight: 400; color: var(--ink-2); padding-right: 1.5rem; }
+  .tr__table td { font-weight: 650; color: var(--ink); text-align: right; white-space: nowrap; }
+  @media (max-width: 600px) { .tr__table td { white-space: normal; } }
+</style>

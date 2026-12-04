@@ -43,7 +43,8 @@
     "text": "Other benefits of being a limited company can be:\n-You look bigger/more professional/more established;\n-Limited liability so the business going under doesn't mean your automatically liable for its debts;\n-Better access to potential funding;\n-You could sell your business at some point."
    },
    {
-    "text": "We have a free app with a helpful calculator that will estimate the tax saving for you operating as a limited company. Get it on Google Play."
+    "text": "Our free calculator compares what you would keep as a sole trader with what you would keep through a limited company.",
+    "link": { "href": "/limited-company-calculator", "label": "Try the sole trader or limited company calculator" }
    }
   ]
  },

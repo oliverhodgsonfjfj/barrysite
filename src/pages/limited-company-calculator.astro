@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import { taxYear } from '../data/taxRates';
+import { plans } from '../data/pricing';
+
+// Default "extra cost of a company": the gap between our Limited Company and Sole Trader monthly fees, plus VAT.
+const ltdFee = plans.find((p) => p.id === 'ltd-basic')!.fee;
+const soleFee = plans.find((p) => p.id === 'st-basic')!.fee;
+const defaultExtra = Math.round((ltdFee - soleFee) * 12 * 1.2);
+
+const title = 'Sole trader or limited company calculator | Focus Accountancy';
+const description = `Compare what you'd keep as a sole trader with what you'd keep through a limited company in ${taxYear.label}. A free, simple calculator from Focus Accountancy in Bristol.`;
+---
+<Base title={title} description={description} current="/resources">
+  <PageHero
+    eyebrow="Free calculator"
+    title="Sole trader or limited company?"
+    intro={`A quick comparison for the ${taxYear.label} tax year. Put in your profit and see the tax each way, and what ends up in your pocket.`}
+    compact
+  />
+
+  <section class="section section--tight">
+    <div class="container lc" data-reveal>
+      <form class="lc__form" id="lc-form" onsubmit="return false">
+        <label class="lc__field">
+          <span>Your yearly profit before tax</span>
+          <span class="lc__hint">Income less business expenses, before you pay yourself.</span>
+          <span class="lc__money"><span aria-hidden="true">£</span><input id="lc-profit" type="number" inputmode="numeric" min="0" step="500" value="50000" /></span>
+        </label>
+        <label class="lc__field">
+          <span>Profit you'd leave in the company</span>
+          <span class="lc__hint">Money you don't need this year. Leave at 0 to take everything out.</span>
+          <span class="lc__money"><span aria-hidden="true">£</span><input id="lc-leave" type="number" inputmode="numeric" min="0" step="500" value="0" /></span>
+        </label>
+        <label class="lc__field">
+          <span>Extra yearly cost of running a company</span>
+          <span class="lc__hint">Set to the difference between our Limited Company and Sole Trader fees, including VAT. Change it if yours differ.</span>
+          <span class="lc__money"><span aria-hidden="true">£</span><input id="lc-extra" type="number" inputmode="numeric" min="0" step="50" value={defaultExtra} /></span>
+        </label>
+      </form>
+
+      <div class="lc__result" aria-live="polite">
+        <p class="lc__verdict" id="lc-verdict"></p>
+        <table class="lc__table">
+          <thead><tr><th scope="col"></th><th scope="col">Sole trader</th><th scope="col">Limited company</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Income tax</th><td data-k="sole.incomeTax"></td><td data-k="ltd.dividendTax"></td></tr>
+            <tr><th scope="row">National Insurance</th><td data-k="sole.class4"></td><td data-k="ltd.employerNi"></td></tr>
+            <tr><th scope="row">Corporation tax</th><td>–</td><td data-k="ltd.corporationTax"></td></tr>
+            <tr class="lc__total"><th scope="row">Total tax this year</th><td data-k="sole.totalTax"></td><td data-k="ltd.totalTax"></td></tr>
+            <tr><th scope="row">Extra company costs</th><td>–</td><td data-k="ltd.extraCosts"></td></tr>
+            <tr class="lc__total"><th scope="row">In your pocket</th><td data-k="sole.kept"></td><td data-k="ltd.kept"></td></tr>
+            <tr><th scope="row">Left in the company</th><td>–</td><td data-k="ltd.retained"></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" id="lc-detail"></p>
+        <p class="lc__cta"><a class="btn" href={site.bookMeeting}>Talk it through with us, free</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container lc-notes" data-reveal>
+      <h2 class="page-section-title">What this calculator does and doesn't do</h2>
+      <p>It's a rough guide to help you decide whether to ask the question, not an answer. It assumes:</p>
+      <ol>
+        <li>You're taxed in England, Wales or Northern Ireland. Scotland has different income tax bands.</li>
+        <li>This business is your only income: no other job, pension, rental or savings income.</li>
+        <li>As a company director you take a salary of up to £12,570 and the rest as dividends, and you're the company's only employee, so there's no Employment Allowance.</li>
+        <li>You're not caught by IR35, and you don't pay into a pension, repay a student loan or claim Child Benefit.</li>
+        <li>Profit left in the company has had corporation tax paid on it, but you'll pay personal tax on it when you take it out later. This calculator doesn't include that.</li>
+      </ol>
+      <p>
+        It also leaves out the one-off costs of setting up and closing a company, and the things a company changes
+        beyond tax, like limited liability, how you look to bigger clients and being able to sell the business.
+        Tax rules change every year, so <a href={site.bookMeeting}>book a free meeting</a> before you decide.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { compare } from '../data/taxRates';
+  const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+  const num = (id: string) => Math.max(0, Number((document.getElementById(id) as HTMLInputElement).value) || 0);
+
+  function render() {
+    const c = compare(num('lc-profit'), num('lc-extra'), num('lc-leave')) as any;
+    document.querySelectorAll<HTMLElement>('.lc__table [data-k]').forEach((td) => {
+      const [side, key] = td.dataset.k!.split('.');
+      td.textContent = gbp(c[side][key]);
+    });
+    const taxGap = c.sole.totalTax - c.ltd.totalTax;
+    const pocketGap = c.ltd.kept - c.sole.kept;
+    const verdict = document.getElementById('lc-verdict')!;
+    const detail = document.getElementById('lc-detail')!;
+    if (c.profit === 0) {
+      verdict.textContent = 'Enter your yearly profit to see the comparison.';
+      detail.textContent = '';
+      return;
+    }
+    if (c.ltd.retained > 0) {
+      verdict.textContent = taxGap > 0
+        ? `A limited company pays about ${gbp(taxGap)} less tax this year, because ${gbp(c.ltd.retained)} stays in the company.`
+        : `A limited company pays about ${gbp(-taxGap)} more tax this year, even with ${gbp(c.ltd.retained)} left in the company.`;
+      detail.textContent = 'Money left in the company is taxed again as a dividend when you take it out later, so the saving now is partly a delay.';
+    } else {
+      verdict.textContent = pocketGap > 0
+        ? `Through a limited company you'd keep about ${gbp(pocketGap)} more this year.`
+        : `As a sole trader you'd keep about ${gbp(-pocketGap)} more this year.`;
+      detail.textContent = `Company figures use a salary of ${gbp(c.ltd.salary)} with the rest paid as ${gbp(c.ltd.dividendsPaid)} of dividends.`;
+    }
+  }
+  document.querySelectorAll('#lc-form input').forEach((i) => i.addEventListener('input', render));
+  render();
+</script>
+
+<style>
+  .lc { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 960px) { .lc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 4rem); } }
+  .lc__form { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius); background: var(--sage-2); }
+  .lc__field { display: grid; gap: 0.3rem; }
+  .lc__field > span:first-child { font-weight: 650; color: var(--ink); }
+  .lc__hint { font-size: 0.9rem; color: var(--ink-3); }
+  .lc__money { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 1.2rem; font-weight: 650; }
+  .lc__money:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px #fff; }
+  .lc__money input { flex: 1; min-width: 0; padding: 0.7rem 0; border: 0; outline: 0; font: inherit; color: var(--ink); background: transparent; }
+  .lc__verdict { margin: 0 0 1rem; font-family: var(--display); font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; color: var(--green-deep); line-height: 1.3; }
+  .lc__table { width: 100%; border-collapse: collapse; }
+  .lc__table th, .lc__table td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right; }
+  .lc__table th[scope='row'] { text-align: left; font-weight: 400; color: var(--ink-2); padding-left: 0; }
+  .lc__table thead th { font-size: 0.9rem; color: var(--ink-3); font-weight: 600; }
+  .lc__table td { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .lc__total th[scope='row'], .lc__total td { font-weight: 750; color: var(--ink); border-bottom-color: var(--ink-3); }
+  .lc__cta { margin-top: 1.5rem; }
+  .lc-notes { max-width: 72ch; }
+  .lc-notes ol { padding-left: 1.4rem; display: grid; gap: 0.5rem; list-style: decimal; }
+</style>

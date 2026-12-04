@@ -8,6 +8,7 @@ import AeroHero from '../components/ui/aero-hero';
 import WhoWeWorkWith from '../components/react/WhoWeWorkWith';
 import Overview from '../components/react/Overview';
 import TeamCards from '../components/ui/team-cards';
+import VideoReviews from '../components/VideoReviews.astro';
 import hero from '../assets/hero-bristol.jpg';
 import freeagentGold from '../assets/badges/freeagent-gold-partner.png';
 import acca from '../assets/badges/acca.png';
@@ -153,6 +154,19 @@ const schema = {
     </div>
   </section>
 
+  <!-- Video reviews (Dec 2026): same two-column ruled layout as Why Focus -->
+  <section class="section section--tight vids" aria-labelledby="vids-title">
+    <div class="container vids__wrap" data-reveal>
+      <div class="vids__head">
+        <p class="eyebrow">Video reviews</p>
+        <h2 id="vids-title">Hear it from our clients</h2>
+        <p class="vids__lead">Laurens, Adam and others on what it's like having Focus as their accountant.</p>
+        <p class="vids__more"><a href="/reviews">Read all our reviews</a></p>
+      </div>
+      <VideoReviews />
+    </div>
+  </section>
+
   <!-- Reviews -->
   <section class="section reviews-x" aria-labelledby="reviews-title">
     <div class="container">
@@ -169,22 +183,29 @@ const schema = {
     </div>
   </section>
 
-  <!-- Focus App -->
-  <section class="section section--tight" aria-labelledby="app-title">
-    <div class="container app" data-reveal>
-      <figure class="app__figure"><img src="/img/focus-app.jpg" alt="A hand holding a phone showing the Focus App" loading="lazy" /></figure>
-      <div>
-        <p class="eyebrow">The Focus App</p>
-        <h2 id="app-title">Tax tips and calculators in your pocket</h2>
-        <p class="lead">
-          Get tax tips, up-to-date tax rates and a range of intelligent calculators to help you with the tough
-          decisions, like 'should I get a company car?' or 'should I be trading as a sole trader or a limited company?'.
-        </p>
-        <p class="app__stores">
-          {site.appStore && <a class="btn" href={site.appStore} rel="noopener">Get it on the App Store</a>}
-          <a class="btn" href={site.googlePlay} rel="noopener">Get it on Google Play</a>
-        </p>
+  <!-- Free tools (replaced the Focus App section, Dec 2026): ruled rows like Why Focus -->
+  <section class="section section--tight tools" aria-labelledby="tools-title">
+    <div class="container tools__wrap" data-reveal>
+      <div class="tools__head">
+        <p class="eyebrow">Free tools</p>
+        <h2 id="tools-title">Check the numbers before you call us</h2>
       </div>
+      <ul class="tools__list">
+        <li>
+          <a class="tools__row" href="/tax-rates">
+            <h3>Tax rates for 2026/27</h3>
+            <p>Income tax, dividends, National Insurance, corporation tax, capital gains and VAT, on one page.</p>
+            <span class="tools__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="tools__row" href="/limited-company-calculator">
+            <h3>Sole trader or limited company?</h3>
+            <p>Put in your yearly profit and see what you'd keep each way, with the assumptions spelled out.</p>
+            <span class="tools__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -225,6 +246,22 @@ const schema = {
 
 <style>
   /* Why Focus: heading on the left, three ruled rows on the right. No cards. */
+  .vids__wrap, .tools__wrap { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+  .vids__head, .tools__head { position: sticky; top: 7rem; }
+  .vids__head h2, .tools__head h2 { margin: 0; text-wrap: balance; }
+  .vids__lead { margin: 1rem 0 0; color: var(--ink-2); max-width: 34ch; }
+  .vids__more { margin: 1.25rem 0 0; font-weight: 600; }
+  .tools__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .tools__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .tools__row h3 { margin: 0 0 0.4rem; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem); font-weight: 500; letter-spacing: -0.01em; color: var(--ink); transition: color 0.2s ease; }
+  .tools__row p { grid-column: 1; margin: 0; color: var(--ink-2); max-width: 52ch; }
+  .tools__arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.5rem; color: var(--green); transition: transform 0.25s ease; }
+  .tools__row:hover h3 { color: var(--green); }
+  .tools__row:hover .tools__arrow { transform: translateX(6px); }
+  @media (max-width: 880px) {
+    .vids__wrap, .tools__wrap { grid-template-columns: 1fr; gap: 1.75rem; }
+    .vids__head, .tools__head { position: static; }
+  }
   .why-x__wrap { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
   .why-x__head h2 { margin: 0; text-wrap: balance; }
   .why-x__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }

@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import threeBest from '../assets/badges/threebest-rated-2025.png';
 import { reviews, leadQuote } from '../data/reviews';
 import { site } from '../data/site';
+import VideoReviews from '../components/VideoReviews.astro';
 
 const title = 'Reviews and case studies | Focus Accountancy';
 const description = 'See what our clients say about our services, watch client videos, and read a case study.';
@@ -31,12 +32,11 @@ const platforms = [
     </div>
   </PageHero>
 
-  <section class="section section--tight">
+  <section class="section section--tight" id="video-reviews" aria-labelledby="video-reviews-title">
     <div class="container" data-reveal>
-      <div class="video-grid">
-        <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/fXv0Kx4menw" title="Client video: Focus Accountancy" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/D4uuqUkR6rk" title="Client video: Focus Accountancy" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
+      <p class="eyebrow">Video reviews</p>
+      <h2 id="video-reviews-title" class="page-section-title">Hear it from our clients</h2>
+      <VideoReviews />
     </div>
   </section>
 
@@ -88,8 +88,6 @@ const platforms = [
   .reviews-lead { margin: 1.25rem 0 0; font-size: 1.2rem; font-weight: 600; color: var(--ink); }
   .trust-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1.5rem; }
   .trust-row img { height: auto; }
-  .video-grid { display: grid; gap: 1.25rem; }
-  @media (min-width: 800px) { .video-grid { grid-template-columns: 1fr 1fr; } }
   .prose--dark, .prose--dark p, .prose--dark h3 { color: var(--on-dark); }
   .prose--dark blockquote { margin: 0 0 1.2rem; padding-left: 1.1rem; border-left: 3px solid var(--lime); font-family: var(--display); font-size: 1.15rem; color: #fff; }
 </style>

@@ -79,8 +79,8 @@ export const faqs: Faq[] = [
         text: "Other benefits of a limited company: you look bigger, more professional and more established; limited liability, so the business going under doesn't automatically make you liable for its debts; better access to potential funding; and you could sell your business at some point.",
       },
       {
-        text: 'We have a free app with a calculator that will estimate the tax saving of operating as a limited company.',
-        link: { href: 'https://play.google.com/store/apps/details?id=com.taxapps.focusaccountancy&gl=GB', label: 'Get the Focus App on Google Play' },
+        text: 'Our free calculator compares what you would keep as a sole trader with what you would keep through a limited company.',
+        link: { href: '/limited-company-calculator', label: 'Try the sole trader or limited company calculator' },
       },
     ],
   },

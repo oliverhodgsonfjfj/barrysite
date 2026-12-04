@@ -1,0 +1,103 @@
+---
+// Video reviews: the first one is featured full width, the rest sit underneath in equal 16:9 tiles.
+// Each tile is a photo with a play button; pressing it swaps the photo for the video and starts it.
+import { videoReviews, type VideoReview } from '../data/videoReviews';
+
+interface Props { items?: VideoReview[] }
+const { items = videoReviews } = Astro.props;
+---
+<div class="vr">
+  {items.map((v, i) => (
+    <figure class:list={['vr__item', { 'vr__item--featured': i === 0 }]}>
+      <button
+        type="button"
+        class="vr__player"
+        data-video-file={v.file}
+        data-video-youtube={v.youtube}
+        data-video-title={`Video review: ${v.name}`}
+        aria-label={`Play the video review from ${v.name}`}
+      >
+        <img src={v.poster} alt={v.posterAlt} loading={i === 0 ? 'eager' : 'lazy'} />
+        <span class="vr__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+        </span>
+      </button>
+      <figcaption>
+        <span class="vr__name">{v.name}</span>
+        <span class="vr__role">{v.role}{v.duration && <span class="vr__time"> · {v.duration}</span>}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<script>
+  function play(btn: HTMLButtonElement) {
+    const file = btn.dataset.videoFile;
+    const yt = btn.dataset.videoYoutube;
+    const title = btn.dataset.videoTitle ?? 'Video review';
+    let el: HTMLElement;
+    if (file) {
+      const video = document.createElement('video');
+      video.src = file;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', title);
+      el = video;
+    } else if (yt) {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1`;
+      frame.title = title;
+      frame.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      el = frame;
+    } else return;
+    el.className = 'vr__media';
+    btn.replaceWith(el);
+    if (el instanceof HTMLVideoElement) el.play().catch(() => {});
+  }
+  document.querySelectorAll<HTMLButtonElement>('.vr__player').forEach((btn) => {
+    btn.addEventListener('click', () => play(btn), { once: true });
+  });
+</script>
+
+<style>
+  .vr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .vr__item--featured { grid-column: 1 / -1; }
+  @media (max-width: 560px) {
+    .vr { grid-template-columns: 1fr; }
+    .vr figcaption { flex-direction: column; align-items: flex-start; }
+  }
+
+  .vr__item { margin: 0; display: flex; flex-direction: column; }
+  .vr__player, .vr :global(.vr__media) {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0;
+    border-radius: 14px; overflow: hidden; background: var(--green-ink); cursor: pointer;
+  }
+  .vr :global(.vr__media) { cursor: auto; }
+  .vr__player img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease, ease); }
+  .vr__player:hover img { transform: scale(1.025); }
+  .vr__player:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Play button sits bottom-left on every tile, the same way, so the set reads as one. */
+  .vr__play {
+    position: absolute; left: 1rem; bottom: 1rem; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--green);
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .vr__play svg { width: 22px; height: 22px; margin-left: 2px; }
+  .vr__item--featured .vr__play { left: 1.5rem; bottom: 1.5rem; width: 64px; height: 64px; }
+  .vr__item--featured .vr__play svg { width: 28px; height: 28px; }
+  .vr__player:hover .vr__play, .vr__player:focus-visible .vr__play { transform: scale(1.08); }
+
+  /* Caption: a ruled line under each tile, like the Why Focus list. */
+  .vr figcaption {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.15rem 1rem;
+    margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--line);
+  }
+  .vr__item:not(.vr__item--featured) figcaption { flex-direction: column; align-items: flex-start; }
+  .vr__name { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .vr__item--featured .vr__name { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); font-weight: 500; letter-spacing: -0.01em; }
+  .vr__role { font-size: 0.92rem; color: var(--ink-3); }
+  .vr__time { font-variant-numeric: tabular-nums; }
+</style>

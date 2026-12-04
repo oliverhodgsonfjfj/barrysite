@@ -36,9 +36,6 @@ export const site = {
   ],
   formAction: 'https://formspree.io/f/xgaakpaq',
   freeindex: 'https://www.freeindex.co.uk/profile(focus-accountancy-ltd)_66093.htm',
-  googlePlay: 'https://play.google.com/store/apps/details?id=com.taxapps.focusaccountancy&gl=GB',
-  // Empty until a working listing is confirmed (the old site's id625268224 link is dead). Setting it shows the button on Home.
-  appStore: '',
   founded: 2007,
 };
 
@@ -60,6 +57,8 @@ export const nav: NavItem[] = [
     { href: '/pensions', label: 'Pensions' },
     { href: '/news', label: 'News' },
     { href: '/factsheets', label: 'Factsheets' },
+    { href: '/tax-rates', label: 'Tax rates 2026/27' },
+    { href: '/limited-company-calculator', label: 'Sole trader or Ltd calculator' },
     { href: '/infozone', label: 'Infozone' },
     { href: '/ir35', label: 'IR35' },
     { href: '/insurance', label: 'Insurance' },
@@ -73,6 +72,7 @@ export const nav: NavItem[] = [
   { href: '/about', label: 'About us', children: [
     { href: '/about', label: 'Our team' },
     { href: '/reviews', label: 'Reviews' },
+    { href: '/reviews#video-reviews', label: 'Video reviews' },
     { href: '/we-care', label: 'We care' },
     { href: '/vacancies', label: 'Vacancies' },
     { href: '/contact', label: 'Contact' },
