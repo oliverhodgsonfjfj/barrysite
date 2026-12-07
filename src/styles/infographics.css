@@ -196,3 +196,8 @@
 .prose .ig-cta .btn:hover { background: var(--lime); border-color: var(--lime); color: var(--green-ink); }
 .prose .ig-cta__alt { color: var(--lime); font-weight: 600; text-decoration-color: color-mix(in srgb, var(--lime) 45%, transparent); }
 .prose .ig-cta__alt:hover { color: #fff; }
+
+/* Designed infographic images (Higgsfield), shown in the article body. */
+.prose figure.ig-image { margin: 2rem auto; max-width: 560px; }
+.prose figure.ig-image img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #e3eadb; box-shadow: 0 6px 24px rgba(11,63,0,0.08); }
+.prose figure.ig-image figcaption { margin-top: 0.6rem; font-size: 0.8rem; color: #5b6b55; text-align: center; }
