@@ -69,7 +69,7 @@
     {
       "status": "check",
       "claim": "100% first-year allowance on new zero-emission cars ends 31 March 2027 for companies; main rate WDA 14% to 12%; EV BIK 4% (2026/27) to 5% (2027/28)",
-      "note": "The 31 March 2027 end date is confirmed by HMRC's Nov 2025 policy paper. Annex A to Budget 2026 confirms WDA 12% and BIK 5% for 2027/28 but doesn't list the zero-emission car FYA, so we couldn't confirm there's no further extension. Tagged [CONFIRM] in the text.",
+      "note": "Rechecked on 7 Dec 2026 through a gov.uk-only search (the pages themselves could not be opened from the drafting environment). HMRC's Corporation Tax online service page says the allowance \"has been extended to 31 March 2027 for Corporation Tax purposes\" and the capital allowances guidance still says purchases before April 2027. No later extension was found. This also matches the Autumn Budget article and the electric car article you have already approved. The [CONFIRM] tag stays in the text until you delete it.",
       "source": "https://www.gov.uk/government/publications/first-year-allowances-for-zero-emission-cars-and-electric-vehicle-chargepoints/capital-allowances-extension-of-first-year-allowances-for-zero-emission-cars-and-chargepoints"
     },
     {

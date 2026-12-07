@@ -1,0 +1,113 @@
+{
+  "slug": "payments-on-account-for-self-assessment",
+  "title": "Payments on account: how they work and how to reduce them",
+  "description": "Payments on account explained: who pays them, the 31 January and 31 July dates, a worked first-year example and how to reduce them if your income drops.",
+  "author": "Barry Adams",
+  "topics": [
+    "taxes"
+  ],
+  "kind": "update",
+  "source": "Focus SEO team",
+  "sourceRef": "payments-on-account-for-self-assessment",
+  "written": "2026-12-07",
+  "why": "The keyword data on file shows searches for payments on account rising from 1,300 a month to 3,600 in January. Your existing article on it dates from 2019 and has no worked figures; this rewrites it at the same web address, in time for the 31 January deadline.",
+  "keyword": {
+    "term": "payments on account",
+    "volume": 1300,
+    "note": "DataForSEO (Google Ads, UK), pulled 18 Nov 2026 and already on file in the notes for the Self Assessment deadline article: 1,300 a month on average, 3,600 in January. No new keyword data was pulled for this draft because DataForSEO was not available on 7 Dec 2026. No ranking or difficulty data on file."
+  },
+  "checks": [
+    {
+      "status": "ok",
+      "claim": "Each payment on account is usually half of the previous year's bill; due by midnight on 31 January and 31 July",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through.",
+      "source": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account"
+    },
+    {
+      "status": "ok",
+      "claim": "No payments on account if the last bill was under £1,000, or more than 80% of the tax owed was collected outside Self Assessment",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through.",
+      "source": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account"
+    },
+    {
+      "status": "check",
+      "claim": "Payments on account include Class 4 National Insurance",
+      "note": "Same wording as the Self Assessment deadline article you approved, but the gov.uk search on 7 Dec did not return this line, so it is tagged [CONFIRM].",
+      "source": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account"
+    },
+    {
+      "status": "ok",
+      "claim": "Capital Gains Tax and student loan repayments are not in payments on account; they fall into the balancing payment, due by midnight on 31 January after the tax year",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. HMRC manual SALF303 says the same.",
+      "source": "https://www.gov.uk/hmrc-internal-manuals/self-assessment-legal-framework/salf303"
+    },
+    {
+      "status": "check",
+      "claim": "Worked example: £3,000 first bill means £4,500 in January 2027 and £1,500 in July 2027; a £3,600 bill the next year means £2,400 in January 2028 and £1,800 in July 2028",
+      "note": "Made-up illustration, not a client. The arithmetic is ours and follows the half-and-half rule. Please check you are happy with the example and the name \"Sam\".",
+      "source": ""
+    },
+    {
+      "status": "ok",
+      "claim": "Reduce payments on account online or with form SA303; interest is charged if you reduce too far; a careless or deliberately wrong claim can bring a penalty",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. HMRC manual SAM1040 covers the penalty for an incorrect claim.",
+      "source": "https://www.gov.uk/guidance/claim-to-reduce-payments-on-account"
+    },
+    {
+      "status": "ok",
+      "claim": "A claim to reduce can be made up to 31 January after the end of the tax year (31 January 2028 for 2026/27)",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. The HMRC manual wording is \"before the 31 January next following the year of assessment\".",
+      "source": "https://www.gov.uk/hmrc-internal-manuals/self-assessment-manual/sam1001"
+    },
+    {
+      "status": "check",
+      "claim": "Basic and higher dividend tax rates went up on 6 April 2026",
+      "note": "Taken from the Self Assessment deadline article you approved (8.75% to 10.75% and 33.75% to 35.75%). Not rechecked on gov.uk on 7 Dec, so tagged [CONFIRM]. No rates are quoted in this article; it links to that guide.",
+      "source": ""
+    },
+    {
+      "status": "check",
+      "claim": "Late payment interest is the Bank of England base rate plus 4%",
+      "note": "Marked as checked in the Self Assessment deadline article, but not rechecked on gov.uk on 7 Dec, so tagged [CONFIRM].",
+      "source": "https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates"
+    },
+    {
+      "status": "ok",
+      "claim": "Late payment penalties of 5% of the unpaid tax at 30 days, 6 months and 12 months",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through.",
+      "source": "https://www.gov.uk/self-assessment-tax-returns/penalties"
+    },
+    {
+      "status": "check",
+      "claim": "Late payment penalties and payments on account",
+      "note": "The article says unpaid tax attracts the 5% penalties without saying which payments. In practice the penalties apply to the balancing payment and late payments on account attract interest only. That was not confirmed on gov.uk, so the article does not say it. Add it if you want.",
+      "source": ""
+    },
+    {
+      "status": "ok",
+      "claim": "Online payment plan for bills up to £30,000 once the return is filed; interest still applies",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. The figure comes from an HMRC news release. The search could not confirm the other conditions (for example how soon after the deadline you must apply), so the article does not mention them.",
+      "source": "https://www.gov.uk/government/news/self-assessment-customers-use-online-tax-payment-plans-to-help-spread-the-cost"
+    },
+    {
+      "status": "ok",
+      "claim": "From April 2029, people who make payments on account will make smaller, more regular payments in the tax year the income is earned",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. Matches the fact table in the Autumn Budget article you approved.",
+      "source": "https://www.gov.uk/government/publications/fiscal-events-2026-factsheets/timely-payments-in-income-tax-self-assessment-factsheet"
+    },
+    {
+      "status": "check",
+      "claim": "FreeAgent's tax timeline shows what you're likely to owe and when",
+      "note": "Same wording as the Self Assessment deadline article you approved. FreeAgent's site could not be opened from the drafting environment.",
+      "source": ""
+    },
+    {
+      "status": "ok",
+      "claim": "Ltd Premium includes up to two tax returns; sole traders pay a fixed monthly fee",
+      "note": "From src/data/pricing.ts. No prices are quoted.",
+      "source": ""
+    }
+  ],
+  "html": "<p>Payments on account are advance payments towards your next Self Assessment bill. HMRC asks for two a year, due by midnight on <strong>31 January</strong> and <strong>31 July</strong>, and each one is usually half of your previous year's bill. They catch people out because the first one lands in January, on top of the tax you already owe.</p>\n<p>This guide covers who has to make them, how the sums work, how to reduce them if your income has dropped, and what to do if you can't pay.</p>\n<h2>Who has to make payments on account?</h2>\n<p>You make payments on account if your last Self Assessment bill was <strong>£1,000 or more</strong>. The exception is if more than <strong>80%</strong> of the tax you owed was already collected outside Self Assessment, for example through your tax code. That's set out in <a href=\"https://www.gov.uk/understand-self-assessment-bill/payments-on-account\" target=\"_blank\" rel=\"noopener\">HMRC's guidance on payments on account</a>.</p>\n<p>If your last bill was under £1,000, you don't make them. You pay the whole bill in one go by 31 January after the tax year ends.</p>\n<p>You don't apply for payments on account. HMRC works them out from your tax return and shows them in your online account.</p>\n<h2>How they're worked out</h2>\n<p>Each payment is half of your previous year's Self Assessment bill. That includes Class 4 National Insurance if you're self-employed [CONFIRM: payments on account include Class 4 National Insurance].</p>\n<p>They don't include Capital Gains Tax or student loan repayments. Those are settled once a year in your balancing payment.</p>\n<p>The <strong>balancing payment</strong> is what squares things up. Once your return is in, HMRC compares what you've paid on account with what you actually owe for the year. If you owe more, you pay the difference by midnight on 31 January after the tax year ends. If you've paid too much, you're due the difference back.</p>\n<h2>A worked example: your first year</h2>\n<p>Sam is a sole trader. Sam's first Self Assessment bill, for the 2025/26 tax year, is £3,000. Sam has never made payments on account before.</p>\n<figure class=\"ig\" aria-label=\"What Sam pays in the first year of payments on account\"><p class=\"ig__kicker\">The first-year jump</p><p class=\"ig__title\">A £3,000 tax bill, and what Sam actually pays</p><ul class=\"ig-cards\"><li class=\"ig-card ig-card--lead\"><span class=\"ig-card__value\">£4,500</span><span class=\"ig-card__label\">Due 31 January 2027</span><span class=\"ig-card__note\">The £3,000 bill for 2025/26 plus a £1,500 first payment on account</span></li><li class=\"ig-card\"><span class=\"ig-card__value\">£1,500</span><span class=\"ig-card__label\">Due 31 July 2027</span><span class=\"ig-card__note\">Second payment on account towards 2026/27</span></li><li class=\"ig-card\"><span class=\"ig-card__value\">£6,000</span><span class=\"ig-card__label\">Paid in six months</span><span class=\"ig-card__note\">£3,000 for last year, plus £3,000 in advance for this year</span></li></ul><figcaption class=\"ig__foot\"><span>Worked example, based on HMRC's payments on account rules</span><span class=\"ig__brand\">Focus Accountancy</span></figcaption></figure>\n<table>\n<thead><tr><th>Due date</th><th>What it's for</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>31 January 2027</td><td>Tax bill for 2025/26</td><td>£3,000</td></tr>\n<tr><td>31 January 2027</td><td>First payment on account for 2026/27 (half of £3,000)</td><td>£1,500</td></tr>\n<tr><td><strong>31 January 2027</strong></td><td><strong>Total to pay</strong></td><td><strong>£4,500</strong></td></tr>\n<tr><td>31 July 2027</td><td>Second payment on account for 2026/27</td><td>£1,500</td></tr>\n</tbody>\n</table>\n<p>Now say Sam's bill for 2026/27 comes out at £3,600. Sam has already paid £3,000 on account, so the balancing payment is £600. The new payments on account, towards 2027/28, are £1,800 each.</p>\n<table>\n<thead><tr><th>Due date</th><th>What it's for</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>31 January 2028</td><td>Balancing payment for 2026/27 (£3,600 minus the £3,000 already paid)</td><td>£600</td></tr>\n<tr><td>31 January 2028</td><td>First payment on account for 2027/28 (half of £3,600)</td><td>£1,800</td></tr>\n<tr><td><strong>31 January 2028</strong></td><td><strong>Total to pay</strong></td><td><strong>£2,400</strong></td></tr>\n<tr><td>31 July 2028</td><td>Second payment on account for 2027/28</td><td>£1,800</td></tr>\n</tbody>\n</table>\n<p>So the first January is the hard one. After that, as long as your income is steady, the payments settle into two roughly equal instalments a year.</p>\n<h2>How to reduce your payments on account</h2>\n<p>Payments on account assume this year will look like last year. If you know your bill will be lower, perhaps because your profits have dropped or you've stopped a contract, you can ask HMRC to reduce them.</p>\n<p>There are two ways to do it, both explained in <a href=\"https://www.gov.uk/guidance/claim-to-reduce-payments-on-account\" target=\"_blank\" rel=\"noopener\">HMRC's guide to reducing payments on account</a>:</p>\n<ul>\n<li><strong>Online.</strong> Sign in to your HMRC online account and choose the option to reduce payments on account.</li>\n<li><strong>By post.</strong> Send form SA303 to HMRC.</li>\n</ul>\n<p>Either way, you tell HMRC what you now expect to owe. You can make the claim up to 31 January after the end of the tax year. For 2026/27 payments on account, that's 31 January 2028.</p>\n<p>Be careful not to reduce them too far. If your bill turns out higher than your reduced payments, HMRC charges interest on the shortfall. A claim that is carelessly or deliberately wrong can also lead to a penalty.</p>\n<p>If your income goes <em>up</em>, you don't need to do anything. Your payments on account stay as they are and you pay the extra in your balancing payment. It's worth setting more aside, though.</p>\n<h2>If you're a limited company director</h2>\n<p>Directors who take dividends usually have a Self Assessment bill, because the tax on dividends isn't collected through payroll. If that bill is £1,000 or more, payments on account apply to you too.</p>\n<p>One thing to watch this year. The basic and higher rates of dividend tax went up on 6 April 2026 [CONFIRM: dividend tax rates rose from 6 April 2026]. Your payments on account for 2026/27 are based on your 2025/26 bill, which used the old rates. If you take similar dividends this year, those payments may fall short and your balancing payment in January 2028 will be bigger. Our <a href=\"/post/self-assessment-deadline-2027\">Self Assessment deadline guide</a> has the rates.</p>\n<p>See how we handle directors' returns alongside the company accounts on our <a href=\"/contractor-accountants\">contractor accountants</a> page.</p>\n<h2>If you can't pay in January</h2>\n<p>File your return on time anyway. Filing late and paying late are penalised separately, so a return that's in on time takes one problem away.</p>\n<p>HMRC charges interest on anything paid late, currently set at the Bank of England base rate plus 4% [CONFIRM: late payment interest is still base rate plus 4%]. Tax that is still unpaid after 30 days also attracts a 5% penalty, with another 5% at 6 months and another at 12 months, according to <a href=\"https://www.gov.uk/self-assessment-tax-returns/penalties\" target=\"_blank\" rel=\"noopener\">HMRC's penalties page</a>.</p>\n<p>If you've filed your return and owe up to £30,000, you may be able to set up a monthly payment plan online without calling HMRC. Interest still applies, but a plan agreed in time helps you avoid late payment penalties.</p>\n<h2>Are payments on account changing?</h2>\n<p>Not yet. The government has said that from April 2029, people who make payments on account will make smaller, more regular payments during the tax year in which they earn the income. The detail is still to come. Nothing changes for the payments due in January and July 2027. We cover it in our <a href=\"/post/autumn-budget-2026\">Autumn Budget 2026 guide</a>.</p>\n<h2>How to stay ahead of them</h2>\n<ul>\n<li><strong>Put tax aside as you're paid.</strong> Move a set share of every payment into a separate savings account, so January's money is already there.</li>\n<li><strong>File early.</strong> You can file your return any time after the tax year ends on 5 April. The sooner it's in, the sooner you know your January and July figures.</li>\n<li><strong>Keep your books up to date.</strong> We're a FreeAgent Gold Partner, and FreeAgent's tax timeline shows what you're likely to owe and when, so the bill isn't a surprise. Find out more on our <a href=\"/freeagent\">FreeAgent page</a>.</li>\n<li><strong>Tell us if your income changes.</strong> If your profits drop, we can work out whether it's safe to reduce your payments on account.</li>\n</ul>\n<figure class=\"ig ig--dark ig-cta\" aria-label=\"Want us to work out your payments on account?\"><p class=\"ig__kicker\">Sole traders and directors</p><p class=\"ig__title\">Want us to work out your payments on account?</p><p class=\"ig-cta__text\">We prepare your Self Assessment return, tell you what's due in January and July, and check whether your payments on account can safely come down. Our Ltd Premium plan includes up to two tax returns, and sole traders get a fixed monthly fee.</p><p class=\"ig-cta__actions\"><a class=\"btn btn--light\" href=\"/book-a-meeting\">Book a free meeting</a> <a class=\"ig-cta__alt\" href=\"/pricing\">See our prices</a></p></figure>\n<h2>Questions people ask</h2>\n<h3>What are payments on account?</h3>\n<p>They're two advance payments towards your next Self Assessment bill. Each is usually half of your previous year's bill.</p>\n<h3>When are payments on account due?</h3>\n<p>By midnight on 31 January and 31 July each year.</p>\n<h3>Why is my first Self Assessment bill so big?</h3>\n<p>Because in your first year you pay the whole of last year's bill and the first payment on account towards this year in the same January. That's one and a half times your bill at once, with the other half due in July.</p>\n<h3>Can I reduce my payments on account?</h3>\n<p>Yes, if you expect this year's bill to be lower. You can do it in your HMRC online account or with form SA303. If you reduce them too far, HMRC charges interest on the shortfall.</p>\n<h3>Do I have to make payments on account if my bill is under £1,000?</h3>\n<p>No. You also don't make them if more than 80% of the tax you owed was collected outside Self Assessment, for example through your tax code.</p>\n<p>If you'd like to know what you'll owe before January arrives, we can help. <a href=\"/book-a-meeting\">Book a free meeting</a> with Barry, Greg or Maria and we'll talk through where you are and what you need.</p>",
+  "words": 1467
+}

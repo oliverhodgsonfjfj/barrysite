@@ -80,7 +80,7 @@
     {
       "status": "check",
       "claim": "Worked comparison at £50,000 profit: sole trader keeps £40,268, employee £39,520, limited company £38,862 (salary £12,570, no Employment Allowance, all profit taken out)",
-      "note": "Rates checked on gov.uk; the arithmetic and the salary assumption are ours. Please check, or tell us the salary level you'd rather show.",
+      "note": "Arithmetic re-run independently on 7 Dec 2026 and it agrees to the pound. Sole trader: tax £7,486 + Class 4 £2,245.80, keeps £40,268. Employee: tax £7,486 + NI £2,994.40, keeps £39,520. Limited company: salary £12,570, employer NI £1,135.50 (15% above £5,000), Corporation Tax £6,895.96 at 19%, dividend tax £3,106.59 at 10.75% after the £500 allowance, keeps £38,862. What still needs you: the salary assumption (£12,570, no Employment Allowance, all profit taken out), or tell us the salary level you'd rather show.",
       "source": ""
     }
   ],

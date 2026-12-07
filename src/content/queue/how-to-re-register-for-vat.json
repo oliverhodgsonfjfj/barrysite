@@ -46,7 +46,7 @@
     {
       "status": "check",
       "claim": "You'll be given a new VAT number when you re-register",
-      "note": "The HMRC manual says you're 're-registered under the normal rules' but doesn't say in terms that a new number is issued. HMRC community forum answers say a new number is always issued. Barry to confirm from experience.",
+      "note": "Rechecked on 7 Dec 2026 (gov.uk search; pages could not be opened directly). HMRC's manual VATDREG15000 says a cancelled registration can be reinstated with the trader's agreement, normally within six months; otherwise the business is \"re-registered under the normal rules\". Only HMRC community forum replies say in terms that a new number is issued. Still needs your confirmation from experience.",
       "source": "https://www.gov.uk/hmrc-internal-manuals/vat-deregistration/vatdreg15000"
     },
     {
@@ -58,7 +58,7 @@
     {
       "status": "check",
       "claim": "The 1% first-year Flat Rate discount applies when you re-register",
-      "note": "gov.uk says 'your first year as a VAT-registered business' but doesn't cover businesses registering for a second time.",
+      "note": "Rechecked on 7 Dec 2026 (gov.uk search; pages could not be opened directly). HMRC's manual FRS7100 and Notice 733 say the reduction runs for the 12 months following the date of registration for VAT, not the date of joining the scheme. An HMRC community forum reply says a business making a new registration with a new VAT number should get the 1% again, but that is not formal guidance. Still needs your confirmation.",
       "source": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay"
     },
     {
