@@ -1,0 +1,77 @@
+{
+  "slug": "tax-on-rental-income",
+  "title": "Tax on rental income 2026/27: what landlords pay and what changes in 2027",
+  "description": "How rental income is taxed in 2026/27, what landlords can claim, how the 20% mortgage interest credit works, and the new 24%, 44% and 49% rates from April 2027.",
+  "author": "Barry Adams",
+  "topics": [
+    "taxes"
+  ],
+  "kind": "new",
+  "source": "Focus SEO team",
+  "sourceRef": "",
+  "written": "2026-12-07",
+  "why": "Searches for tax on rental income have more than doubled in a year, with peaks after each Budget and in January. It gives landlords a reason to use our £25-a-month Rental Accounts plan before the April 2027 rate rise and MTD.",
+  "keyword": {
+    "term": "tax on rental income",
+    "volume": 2900,
+    "note": "DataForSEO, UK, 12-month average, KD 4, +125% year on year, pulled 7 Dec 2026. Peaks 6,600 (Nov 2025) and 5,400 (Oct 2026). Also 'section 24' 1,300 (KD 7), 'property allowance' 320, 'landlord allowable expenses' 210 (KD 3)."
+  },
+  "checks": [
+    {
+      "status": "ok",
+      "claim": "Property allowance £1,000; contact HMRC £1,000–£2,500; Self Assessment over £2,500 after or £10,000 before expenses; register by 5 October",
+      "note": "",
+      "source": "https://www.gov.uk/renting-out-a-property/paying-tax"
+    },
+    {
+      "status": "ok",
+      "claim": "Allowable expenses list; capital expenditure and mortgage capital not allowable; property allowance or expenses, not both",
+      "note": "",
+      "source": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+    },
+    {
+      "status": "ok",
+      "claim": "Replacement of domestic items relief, not for initial furnishing; like-for-like (£400 sofa vs £550 sofa bed example)",
+      "note": "",
+      "source": "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income"
+    },
+    {
+      "status": "ok",
+      "claim": "Residential finance costs: basic-rate (20%) tax reduction, capped, unused amount carried forward; companies can deduct interest",
+      "note": "",
+      "source": "https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies"
+    },
+    {
+      "status": "ok",
+      "claim": "Rent a Room £7,500 (£3,750 shared)",
+      "note": "",
+      "source": "https://www.gov.uk/rent-room-in-your-home"
+    },
+    {
+      "status": "ok",
+      "claim": "Property rates from 6 April 2027: 24/44/49% (Budget 2026), up from the 22/42/47% set in Budget 2025; credit rises to 24%",
+      "note": "Budget 2025 policy paper shows 22/42/47; Budget 2026 OOTLAR raised them 2 points. The 24% credit is as Barry confirmed for the Autumn Budget article on 20 Nov.",
+      "source": "/post/autumn-budget-2026"
+    },
+    {
+      "status": "ok",
+      "claim": "MTD: £30,000 (2025/26 income) from 6 April 2027; £20,000 (2026/27 income) from April 2028",
+      "note": "",
+      "source": "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax"
+    },
+    {
+      "status": "ok",
+      "claim": "Worked example: £12,000 rent, £3,000 expenses, £4,000 interest → £1,000 (basic) / £2,800 (higher) in 2026/27; £1,200 / £3,000 in 2027/28",
+      "note": "Our own illustration. Assumes personal allowance used by other income and higher-rate landlord stays in the 40% band.",
+      "source": ""
+    },
+    {
+      "status": "ok",
+      "claim": "Rental Accounts plan £25 per property per month with FreeAgent Rental, tax return, advice, MTD submissions",
+      "note": "",
+      "source": "src/data/pricing.ts"
+    }
+  ],
+  "html": "<p>Tax on rental income is charged on your rental profit: the rent you receive, less your allowable expenses. For 2026/27 that profit is taxed at your normal Income Tax rate of 20%, 40% or 45%. Mortgage interest isn't deducted as an expense. Instead you get a tax credit worth 20% of it. From 6 April 2027, rental profit gets its own, higher tax rates.</p>\n<p>With 2025/26 returns due by 31 January 2027, this guide covers when you need to tell HMRC, what you can claim, how mortgage interest works, a worked example for basic and higher-rate landlords, and what changes in April 2027.</p>\n\n<h2>Do you need to tell HMRC?</h2>\n<p>GOV.UK's <a href=\"https://www.gov.uk/renting-out-a-property/paying-tax\" target=\"_blank\" rel=\"noopener\">paying tax on rental income</a> page sets out three levels:</p>\n<figure class=\"ig\" aria-label=\"When to tell HMRC about rental income\"><p class=\"ig__kicker\">Reporting rental income</p><p class=\"ig__title\">What you need to do, by rental income</p><ol class=\"ig-steps ig-steps--row\"><li class=\"ig-step\"><span class=\"ig-step__title\">Up to £1,000</span><span class=\"ig-step__text\">Tax-free under the property allowance. Nothing to report</span></li><li class=\"ig-step\"><span class=\"ig-step__title\">£1,000 to £2,500</span><span class=\"ig-step__text\">Contact HMRC</span></li><li class=\"ig-step\"><span class=\"ig-step__title\">Over £2,500 after expenses</span><span class=\"ig-step__text\">Report it on a Self Assessment return</span></li><li class=\"ig-step\"><span class=\"ig-step__title\">Over £10,000 before expenses</span><span class=\"ig-step__text\">Self Assessment, even if your profit is lower</span></li></ol><figcaption class=\"ig__foot\"><span>Source: GOV.UK, Renting out a property: paying tax</span><span class=\"ig__brand\">Focus Accountancy</span></figcaption></figure>\n<p>If you don't usually send a tax return, you need to register by 5 October after the end of the tax year in which you had the rental income.</p>\n<p>Letting a room in your own home is different. Under the <a href=\"https://www.gov.uk/rent-room-in-your-home\" target=\"_blank\" rel=\"noopener\">Rent a Room Scheme</a> you can earn up to £7,500 a year tax-free (£3,750 if you share the income with someone else).</p>\n\n<h2>What you can claim</h2>\n<p>Your rental profit is all your rent, less your allowable expenses. HMRC says these are costs you spend \"wholly and exclusively\" on renting out the property (<a href=\"https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income\" target=\"_blank\" rel=\"noopener\">GOV.UK, working out your rental income</a>):</p>\n<ul>\n<li>letting agent and management fees</li>\n<li>accountant's fees</li>\n<li>buildings, contents and public liability insurance</li>\n<li>maintenance and repairs (not improvements)</li>\n<li>water rates, Council Tax, gas and electricity, if you pay them</li>\n<li>ground rent and service charges</li>\n<li>cleaners, gardeners and similar services</li>\n<li>legal fees for lets of a year or less</li>\n<li>phone calls, stationery and advertising for new tenants</li>\n<li>the business share of vehicle costs, including mileage</li>\n</ul>\n<p>You can't claim \"capital expenditure\", such as buying the property or improving it beyond repairs, or the capital part of your mortgage payments.</p>\n\n<h3>Replacing furniture and appliances</h3>\n<p>If you replace a bed, sofa, carpet, fridge or similar item in a let property, you can claim replacement of domestic items relief. The old item must no longer be available to the tenant, and you can't claim it for the first purchase when you furnish a property. If the new item is an upgrade, you claim only the cost of a like-for-like replacement. HMRC's example: replace a sofa with a £550 sofa bed when a similar sofa would cost £400, and you claim £400.</p>\n\n<h3>The £1,000 property allowance</h3>\n<p>Instead of claiming expenses, you can claim the £1,000 property allowance. It's one or the other. If your expenses are more than £1,000, claim them instead.</p>\n\n<h2>Mortgage interest: the 20% tax credit</h2>\n<p>This is the rule people still call \"Section 24\". If you own a residential let in your own name, you <strong>can't</strong> deduct mortgage interest as an expense. Instead you get a tax reduction worth the basic rate (20%) of your finance costs (<a href=\"https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies\" target=\"_blank\" rel=\"noopener\">GOV.UK, tax relief for residential landlords</a>). Finance costs include mortgage interest, loans for furnishings, and fees for arranging or repaying a mortgage.</p>\n<p>For a basic-rate taxpayer, that comes out roughly the same as a deduction. For higher-rate landlords it doesn't, because you pay 40% on profit but only get 20% back on the interest. Limited companies are treated differently: a company can still deduct interest as an expense.</p>\n<p>If your profit is lower than your finance costs, the credit is capped and the unused amount carries forward to future years.</p>\n\n<h2>A worked example</h2>\n<p>A landlord lets one flat for £12,000 a year. Expenses (agent, insurance, repairs) are £3,000 and mortgage interest is £4,000. Their other income already uses up their personal allowance.</p>\n<figure class=\"ig\" aria-label=\"Tax on rental income worked example\"><p class=\"ig__kicker\">Worked example, 2026/27</p><p class=\"ig__title\">£12,000 rent, £3,000 expenses, £4,000 mortgage interest</p><div class=\"ig-compare\"><div class=\"ig-col\"><p class=\"ig-col__head\">Basic-rate landlord</p><ul><li>Profit before interest: £9,000</li><li>Tax at 20%: £1,800</li><li>Less 20% credit on £4,000: £800</li><li>Tax to pay: £1,000</li></ul></div><div class=\"ig-col ig-col--strong\"><p class=\"ig-col__head\">Higher-rate landlord</p><ul><li>Profit before interest: £9,000</li><li>Tax at 40%: £3,600</li><li>Less 20% credit on £4,000: £800</li><li>Tax to pay: £2,800</li></ul></div></div><p class=\"ig-callout\">If the interest could still be deducted, the higher-rate landlord would pay 40% of £5,000: <strong>£2,000</strong>. The 20% credit costs them <strong>£800 a year</strong> more.</p><figcaption class=\"ig__foot\"><span>Illustration based on GOV.UK rules for 2026/27, outside Scotland</span><span class=\"ig__brand\">Focus Accountancy</span></figcaption></figure>\n\n<figure class=\"ig ig--dark ig-cta\" aria-label=\"Landlord accounts from £25 a month\"><p class=\"ig__kicker\">Landlords</p><p class=\"ig__title\">Rental accounts from £25 a month per property</p><p class=\"ig-cta__text\">Our Rental Accounts plan includes a FreeAgent Rental subscription, your tax return, advice on tax and rental income, and your Making Tax Digital submissions.</p><p class=\"ig-cta__actions\"><a class=\"btn btn--light\" href=\"/book-a-meeting\">Book a free meeting</a> <a class=\"ig-cta__alt\" href=\"/landlord-accountants\">How we help landlords</a></p></figure>\n\n<h2>What changes from 6 April 2027</h2>\n<p>From 2027/28, rental profit in England, Wales and Northern Ireland will be taxed at separate property rates. The Autumn Budget 2026 set them at <strong>24%, 44% and 49%</strong>, up from 20%, 40% and 45% today. (Budget 2025 had first announced 22%, 42% and 47%; the 2026 Budget added a further 2 points.) We cover this in our <a href=\"/post/autumn-budget-2026\">Autumn Budget 2026 summary</a>.</p>\n<p>The mortgage interest credit rises to 24% in line with the new basic property rate. Higher and additional-rate landlords still only get the basic-rate credit. Our two landlords would pay:</p>\n<table><thead><tr><th></th><th>2026/27</th><th>2027/28</th></tr></thead><tbody><tr><td>Basic-rate landlord</td><td>£1,000</td><td>£1,200 (24% of £9,000 less £960)</td></tr><tr><td>Higher-rate landlord</td><td>£2,800</td><td>£3,000 (44% of £9,000 less £960)</td></tr></tbody></table>\n<p>Your payments on account for 2027/28 will be based on your 2026/27 bill, so the rise will show up in your balancing payment. Our guide to <a href=\"/post/payments-on-account-for-self-assessment\">payments on account</a> explains how that works.</p>\n\n<h3>Making Tax Digital for landlords</h3>\n<p>If your self-employment and property income together were over £30,000 in 2025/26, you'll need to use Making Tax Digital for Income Tax from 6 April 2027. The threshold falls to £20,000 (based on 2026/27 income) from April 2028 (<a href=\"https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax\" target=\"_blank\" rel=\"noopener\">GOV.UK, check if you need to use MTD</a>). That means keeping digital records and sending quarterly updates. Our <a href=\"/making-tax-digital\">Making Tax Digital guide</a> explains what to do.</p>\n\n<h2>Questions people ask</h2>\n<h3>How much tax do I pay on rental income?</h3>\n<p>Your rental profit is added to your other income and taxed at 20%, 40% or 45% for 2026/27, then you get a 20% credit for mortgage interest. From April 2027 the rates become 24%, 44% and 49%.</p>\n<h3>Can I deduct mortgage interest from rental income?</h3>\n<p>Not if you own the property personally. You get a tax credit worth 20% of the interest instead. Companies can still deduct it.</p>\n<h3>Is the first £1,000 of rental income tax-free?</h3>\n<p>Yes, under the property allowance. But if you claim it, you can't also claim your expenses.</p>\n<h3>Do I need to do a tax return for rental income?</h3>\n<p>Yes, if it's over £2,500 after expenses or £10,000 before expenses. Between £1,000 and £2,500, contact HMRC.</p>\n<h3>Can I claim for replacing a sofa or fridge?</h3>\n<p>Yes, through replacement of domestic items relief, as long as the old one is no longer used in the property. You can't claim the first purchase when furnishing a let.</p>\n\n<p>Want your rental tax sorted before January? <a href=\"/book-a-meeting\">Book a free meeting</a> with Barry, Greg or Maria, or see how we help <a href=\"/landlord-accountants\">landlords</a>.</p>",
+  "words": 1203
+}
