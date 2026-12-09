@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CalcNotes from '../components/CalcNotes.astro';
+import { site } from '../data/site';
+import { inheritanceTax as iht } from '../data/taxRates';
+import '../styles/calc.css';
+
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
+const title = 'Inheritance tax calculator | Focus Accountancy';
+const description = `Estimate the inheritance tax on an estate, with the ${gbp(iht.nilRateBand)} threshold, the residence nil rate band, a late spouse's unused allowances and the lower rate for gifts to charity.`;
+const sources = [
+  { name: 'inheritance tax thresholds and rates', href: 'https://www.gov.uk/inheritance-tax' },
+  { name: 'residence nil rate band', href: 'https://www.gov.uk/guidance/inheritance-tax-residence-nil-rate-band' },
+];
+---
+<Base title={title} description={description} current="/resources">
+  <PageHero eyebrow="Free calculator" title="Inheritance tax calculator" intro="Estimate the inheritance tax due on an estate, and how much passes to the people you leave it to." compact>
+    <p class="calc-back"><a href="/infozone#calculators">All calculators and forms</a></p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container calc" data-reveal>
+      <form class="calc__form" id="ih-form" onsubmit="return false">
+        <label class="calc__field">
+          <span>Value of the estate</span>
+          <span class="calc__hint">Home, savings, investments and possessions, less mortgages, debts and funeral costs.</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="ih-estate" type="number" inputmode="numeric" min="0" step="5000" value="750000" /></span>
+        </label>
+        <label class="calc__field">
+          <span>Value of the home left to children or grandchildren</span>
+          <span class="calc__hint">Includes step, adopted and foster children. Leave at 0 if the home goes to someone else.</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="ih-home" type="number" inputmode="numeric" min="0" step="5000" value="350000" /></span>
+        </label>
+        <label class="calc__field">
+          <span>Amount left to a husband, wife or civil partner</span>
+          <span class="calc__hint">This part is free of inheritance tax.</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="ih-spouse" type="number" inputmode="numeric" min="0" step="5000" value="0" /></span>
+        </label>
+        <label class="calc__field">
+          <span>Amount left to charity</span>
+          <span class="calc__hint">{`Also free of tax. Leave enough and the rate on the rest drops from ${pct(iht.rate)} to ${pct(iht.charityRate)}.`}</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="ih-charity" type="number" inputmode="numeric" min="0" step="1000" value="0" /></span>
+        </label>
+        <label class="calc__check"><input id="ih-widowed" type="checkbox" /><span>Widowed, and the late husband, wife or civil partner left everything to the survivor</span></label>
+      </form>
+
+      <div aria-live="polite">
+        <p class="calc__verdict" id="ih-verdict"></p>
+        <table class="calc__table">
+          <tbody>
+            <tr><th scope="row">Estate</th><td id="ih-e"></td></tr>
+            <tr><th scope="row">Left to spouse or civil partner, and charity</th><td id="ih-ex"></td></tr>
+            <tr><th scope="row">Residence nil rate band used</th><td id="ih-rnrb"></td></tr>
+            <tr><th scope="row">Nil rate band</th><td id="ih-nrb"></td></tr>
+            <tr><th scope="row">Amount taxed</th><td id="ih-taxable"></td></tr>
+            <tr class="calc__total"><th scope="row" id="ih-tax-label">Inheritance tax</th><td id="ih-tax"></td></tr>
+            <tr class="calc__total"><th scope="row">Passed on after tax</th><td id="ih-after"></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted calc__note" id="ih-detail"></p>
+        <p class="calc__cta"><a class="btn" href={site.bookMeeting}>Talk it through with us, free</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CalcNotes sources={sources}>
+    <li>No gifts were made in the seven years before death. Gifts in that time use up the nil rate band first and can be taxed themselves.</li>
+    <li>{`The residence nil rate band is the lower of ${gbp(iht.residenceNilRateBand)} and the value of the home left to children or grandchildren. It falls by £1 for every £2 the estate is worth over ${gbp(iht.taperThreshold)}.`}</li>
+    <li>If you tick the widowed box, the late spouse or civil partner used none of their own thresholds, so both are doubled. If they used part, the real figure is lower.</li>
+    <li>{`The ${pct(iht.charityRate)} rate applies when the gift to charity is at least ${pct(iht.charityShare)} of the estate after the spouse exemption and the nil rate band.`}</li>
+    <li>It leaves out Business Relief, Agricultural Relief, trusts, pensions, jointly owned assets that pass automatically and a home sold when downsizing. Each can change the answer a lot.</li>
+  </CalcNotes>
+</Base>
+
+<script>
+  import { inheritanceTaxOn } from '../data/calculators';
+  const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+  const el = (id: string) => document.getElementById(id)!;
+  const num = (id: string) => Math.max(0, Number((el(id) as HTMLInputElement).value) || 0);
+
+  function render() {
+    const r = inheritanceTaxOn({
+      estate: num('ih-estate'), homeToDescendants: num('ih-home'), toSpouse: num('ih-spouse'), toCharity: num('ih-charity'),
+      widowed: (el('ih-widowed') as HTMLInputElement).checked,
+    });
+    el('ih-e').textContent = gbp(r.estate);
+    el('ih-ex').textContent = gbp(r.toSpouse + r.toCharity);
+    el('ih-rnrb').textContent = gbp(r.residenceBand);
+    el('ih-nrb').textContent = gbp(r.nilRateBand);
+    el('ih-taxable').textContent = gbp(r.taxable);
+    el('ih-tax-label').textContent = `Inheritance tax at ${Math.round(r.rate * 100)}%`;
+    el('ih-tax').textContent = gbp(r.tax);
+    el('ih-after').textContent = gbp(r.passedOn);
+    el('ih-verdict').textContent = r.estate === 0 ? 'Enter the value of the estate to see the tax.'
+      : r.tax === 0 ? 'No inheritance tax to pay on these figures.'
+      : `Inheritance tax of about ${gbp(r.tax)}, which is ${(r.effectiveRate * 100).toFixed(1)}% of the estate.`;
+    const notes: string[] = [];
+    if (r.estate > 2000000 && num('ih-home') > 0) notes.push(`The estate is over £2 million, so the most residence nil rate band it can use is ${gbp(r.maxResidence)}.`);
+    if (r.reduced) notes.push('The gift to charity is big enough for the 36% rate.');
+    else if (r.tax > 0 && r.toCharity > 0) notes.push(`Leaving ${gbp(r.charityNeeded)} or more to charity would bring the rate down to 36%.`);
+    el('ih-detail').textContent = notes.join(' ');
+  }
+  document.querySelectorAll('#ih-form input').forEach((i) => i.addEventListener('input', render));
+  render();
+</script>

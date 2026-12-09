@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CalcNotes from '../components/CalcNotes.astro';
+import { site } from '../data/site';
+import { taxYear, corporationTax as ct } from '../data/taxRates';
+import '../styles/calc.css';
+
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
+const title = 'Corporation tax calculator | Focus Accountancy';
+const description = `Work out the corporation tax on your company's profit, including marginal relief between ${gbp(ct.lowerLimit)} and ${gbp(ct.upperLimit)}. A free calculator from Focus Accountancy in Bristol.`;
+const sources = [{ name: 'corporation tax rates and marginal relief', href: 'https://www.gov.uk/corporation-tax-rates' }];
+---
+<Base title={title} description={description} current="/resources">
+  <PageHero eyebrow="Free calculator" title="Corporation tax calculator" intro="Put in your company's taxable profit and see the corporation tax, including marginal relief." compact>
+    <p class="calc-back"><a href="/infozone#calculators">All calculators and forms</a></p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container calc" data-reveal>
+      <form class="calc__form" id="ct-form" onsubmit="return false">
+        <label class="calc__field">
+          <span>Taxable profit for the period</span>
+          <span class="calc__hint">Profit after allowable expenses, salaries and capital allowances, before dividends.</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="ct-profit" type="number" inputmode="numeric" min="0" step="1000" value="80000" /></span>
+        </label>
+        <label class="calc__field">
+          <span>Length of the accounting period</span>
+          <span class="calc__hint">Usually 12 months. A shorter period shrinks the profit limits in proportion.</span>
+          <span class="calc__input"><input id="ct-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="12" /><span aria-hidden="true">months</span></span>
+        </label>
+        <label class="calc__field">
+          <span>Associated companies</span>
+          <span class="calc__hint">Other companies under the same control, for example a second company you own. The profit limits are shared between them.</span>
+          <span class="calc__input"><input id="ct-assoc" type="number" inputmode="numeric" min="0" step="1" value="0" /></span>
+        </label>
+      </form>
+
+      <div aria-live="polite">
+        <p class="calc__verdict" id="ct-verdict"></p>
+        <table class="calc__table">
+          <tbody>
+            <tr><th scope="row">Taxable profit</th><td id="ct-p"></td></tr>
+            <tr><th scope="row" id="ct-main-label">Tax at the main rate</th><td id="ct-main"></td></tr>
+            <tr><th scope="row">Marginal relief</th><td id="ct-mr"></td></tr>
+            <tr class="calc__total"><th scope="row">Corporation tax to pay</th><td id="ct-tax"></td></tr>
+            <tr><th scope="row">Effective rate</th><td id="ct-eff"></td></tr>
+            <tr class="calc__total"><th scope="row">Profit after tax</th><td id="ct-after"></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted calc__note" id="ct-detail"></p>
+        <p class="calc__cta"><a class="btn" href={site.bookMeeting}>Talk it through with us, free</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CalcNotes sources={sources}>
+    <li>{`Profits up to ${gbp(ct.lowerLimit)} are taxed at ${pct(ct.smallProfitsRate)} and profits of ${gbp(ct.upperLimit)} or more at ${pct(ct.mainRate)}. In between, the main rate applies less marginal relief.`}</li>
+    <li>The accounting period falls between 1 April 2023 and 31 March 2027, when these rates apply.</li>
+    <li>The company gets no dividends from companies outside its group. Those count towards the limits.</li>
+    <li>The company is UK resident and isn't a close investment-holding company, which always pays the main rate.</li>
+    <li>You've already worked out taxable profit. The calculator doesn't adjust for disallowed expenses or capital allowances.</li>
+  </CalcNotes>
+</Base>
+
+<script>
+  import { corporationTaxDetail } from '../data/calculators';
+  import { corporationTax as ct } from '../data/taxRates';
+  const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+  const el = (id: string) => document.getElementById(id)!;
+  const num = (id: string) => Math.max(0, Number((el(id) as HTMLInputElement).value) || 0);
+
+  function render() {
+    const r = corporationTaxDetail(num('ct-profit'), num('ct-assoc'), num('ct-months') || 12);
+    const small = r.band === 'small';
+    el('ct-p').textContent = gbp(r.profit);
+    el('ct-main-label').textContent = small ? `Tax at the small profits rate (${ct.smallProfitsRate * 100}%)` : `Tax at the main rate (${ct.mainRate * 100}%)`;
+    el('ct-main').textContent = gbp(small ? r.tax : r.profit * ct.mainRate);
+    el('ct-mr').textContent = r.marginalRelief > 0 ? '-' + gbp(r.marginalRelief) : gbp(0);
+    el('ct-tax').textContent = gbp(r.tax);
+    el('ct-eff').textContent = (r.effectiveRate * 100).toFixed(1) + '%';
+    el('ct-after').textContent = gbp(r.afterTax);
+    el('ct-verdict').textContent = r.profit === 0 ? 'Enter your taxable profit to see the tax.' : `Corporation tax of about ${gbp(r.tax)} on ${gbp(r.profit)} of profit.`;
+    el('ct-detail').textContent = r.profit === 0 ? '' :
+      r.band === 'marginal' ? `Your profit is between the limits of ${gbp(r.lower)} and ${gbp(r.upper)}, so you get marginal relief. Each extra £1 of profit in this range is taxed at ${((ct.mainRate + ct.marginalReliefFraction) * 100).toFixed(1)}%.`
+      : small ? `Your profit is at or under the ${gbp(r.lower)} lower limit, so the small profits rate applies.`
+      : `Your profit is at or over the ${gbp(r.upper)} upper limit, so the main rate applies to all of it.`;
+  }
+  document.querySelectorAll('#ct-form input').forEach((i) => i.addEventListener('input', render));
+  render();
+</script>

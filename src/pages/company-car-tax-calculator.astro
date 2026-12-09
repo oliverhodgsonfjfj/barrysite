@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CalcNotes from '../components/CalcNotes.astro';
+import { site } from '../data/site';
+import { taxYear, companyCar } from '../data/taxRates';
+import '../styles/calc.css';
+
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+const title = `Company car tax calculator ${taxYear.label} | Focus Accountancy`;
+const description = `Work out the benefit in kind on a company car for ${taxYear.label}: the tax you pay as the driver and the Class 1A National Insurance your employer pays.`;
+const sources = [
+  { name: 'company car percentages (EIM24705)', href: 'https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim24705' },
+  { name: 'car fuel benefit multiplier', href: 'https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances' },
+  { name: 'Class 1A rate', href: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027' },
+];
+---
+<Base title={title} description={description} current="/resources">
+  <PageHero eyebrow="Free calculator" title="Company car tax calculator" intro={`See what a company car costs in tax for ${taxYear.label}: the benefit in kind, the tax the driver pays and the National Insurance the employer pays.`} compact>
+    <p class="calc-back"><a href="/infozone#calculators">All calculators and forms</a></p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container calc" data-reveal>
+      <form class="calc__form" id="cc-form" onsubmit="return false">
+        <label class="calc__field">
+          <span>Car list price</span>
+          <span class="calc__hint">The price when new including VAT, delivery and any extras, not what was paid for it.</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="cc-price" type="number" inputmode="numeric" min="0" step="500" value="35000" /></span>
+        </label>
+        <label class="calc__field">
+          <span>Employee contribution to the purchase</span>
+          <span class="calc__hint">{`A one-off payment towards buying the car. Only the first ${gbp(companyCar.capitalContributionCap)} counts.`}</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="cc-capital" type="number" inputmode="numeric" min="0" step="100" value="0" /></span>
+        </label>
+        <fieldset class="calc__field">
+          <legend>Fuel type</legend>
+          <div class="calc__choices">
+            <label><input type="radio" name="cc-fuel" value="petrol" checked /><span>Petrol or hybrid</span></label>
+            <label><input type="radio" name="cc-fuel" value="diesel" /><span>Diesel</span></label>
+            <label><input type="radio" name="cc-fuel" value="diesel-rde2" /><span>Diesel (RDE2)</span></label>
+            <label><input type="radio" name="cc-fuel" value="electric" /><span>Electric</span></label>
+          </div>
+          <span class="calc__hint">Diesels that meet the RDE2 standard (shown as Euro 6d) avoid the diesel supplement. Choose "Diesel" if you're not sure.</span>
+        </fieldset>
+        <label class="calc__field" id="cc-co2-field">
+          <span>CO2 emissions</span>
+          <span class="calc__hint">In g/km, from the V5C logbook.</span>
+          <span class="calc__input"><input id="cc-co2" type="number" inputmode="numeric" min="0" step="1" value="120" /><span aria-hidden="true">g/km</span></span>
+        </label>
+        <label class="calc__field" id="cc-range-field" hidden>
+          <span>Electric-only range</span>
+          <span class="calc__hint">For plug-in hybrids at 50 g/km or less. The zero-emission range in miles.</span>
+          <span class="calc__input"><input id="cc-range" type="number" inputmode="numeric" min="0" step="1" value="40" /><span aria-hidden="true">miles</span></span>
+        </label>
+        <label class="calc__field">
+          <span>Employee contribution for private use</span>
+          <span class="calc__hint">What the driver pays the employer each year to use the car privately.</span>
+          <span class="calc__input"><span aria-hidden="true">£</span><input id="cc-private" type="number" inputmode="numeric" min="0" step="50" value="0" /></span>
+        </label>
+        <label class="calc__check" id="cc-fuelpaid-field"><input id="cc-fuelpaid" type="checkbox" /><span>The employer pays for fuel used on private journeys</span></label>
+        <fieldset class="calc__field">
+          <legend>Driver's top rate of income tax</legend>
+          <div class="calc__choices">
+            <label><input type="radio" name="cc-rate" value="0.2" checked /><span>20%</span></label>
+            <label><input type="radio" name="cc-rate" value="0.4" /><span>40%</span></label>
+            <label><input type="radio" name="cc-rate" value="0.45" /><span>45%</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div aria-live="polite">
+        <p class="calc__verdict" id="cc-verdict"></p>
+        <table class="calc__table">
+          <tbody>
+            <tr><th scope="row">Appropriate percentage</th><td id="cc-pct"></td></tr>
+            <tr><th scope="row">Car benefit</th><td id="cc-car"></td></tr>
+            <tr><th scope="row">Fuel benefit</th><td id="cc-fuel"></td></tr>
+            <tr class="calc__total"><th scope="row">Tax the driver pays, per year</th><td id="cc-tax"></td></tr>
+            <tr><th scope="row">Tax the driver pays, per month</th><td id="cc-taxm"></td></tr>
+            <tr class="calc__total"><th scope="row">Class 1A National Insurance the employer pays</th><td id="cc-1a"></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted calc__note" id="cc-detail"></p>
+        <p class="calc__cta"><a class="btn" href={site.bookMeeting}>Talk it through with us, free</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CalcNotes sources={sources}>
+    <li>The car is available for private use for the whole tax year. If it's only available for part of the year the charge is reduced in proportion.</li>
+    <li>The driver pays income tax at English, Welsh or Northern Irish rates. Scottish rates are different.</li>
+    <li>{`The fuel benefit is a fixed charge: the car's percentage of ${gbp(companyCar.fuelBenefitMultiplier)}, however little private fuel is used. It often costs more in tax than the fuel is worth.`}</li>
+    <li>An electric car has no fuel benefit, because electricity doesn't count as fuel for this charge.</li>
+    <li>It doesn't cover vans, pool cars, cars first registered before 1998 or cars with no CO2 figure.</li>
+  </CalcNotes>
+</Base>
+
+<script>
+  import { carBenefit, type CarFuel } from '../data/calculators';
+  const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+  const el = (id: string) => document.getElementById(id)!;
+  const num = (id: string) => Math.max(0, Number((el(id) as HTMLInputElement).value) || 0);
+  const radio = (name: string) => (document.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;
+
+  function render() {
+    const fuel = radio('cc-fuel') as CarFuel;
+    const co2 = num('cc-co2');
+    const electric = fuel === 'electric';
+    el('cc-co2-field').hidden = electric;
+    el('cc-fuelpaid-field').hidden = electric;
+    el('cc-range-field').hidden = electric || co2 < 1 || co2 > 50;
+    const r = carBenefit({
+      listPrice: num('cc-price'), capitalContribution: num('cc-capital'), fuel, co2, electricRange: num('cc-range'),
+      privateUseContribution: num('cc-private'), fuelProvided: (el('cc-fuelpaid') as HTMLInputElement).checked, taxRate: Number(radio('cc-rate')),
+    });
+    el('cc-pct').textContent = Math.round(r.percentage * 100) + '%';
+    el('cc-car').textContent = gbp(r.carBenefit);
+    el('cc-fuel').textContent = gbp(r.fuelBenefit);
+    el('cc-tax').textContent = gbp(r.employeeTax);
+    el('cc-taxm').textContent = gbp(r.employeeTax / 12);
+    el('cc-1a').textContent = gbp(r.class1A);
+    el('cc-verdict').textContent = r.priceForTax === 0
+      ? 'Enter the list price to see the tax.'
+      : `This car costs the driver about ${gbp(r.employeeTax)} a year in tax, and the employer ${gbp(r.class1A)} in National Insurance.`;
+    el('cc-detail').textContent = r.priceForTax === 0 ? '' :
+      `Car benefit is ${Math.round(r.percentage * 100)}% of ${gbp(r.priceForTax)}` + (r.fuelBenefit > 0 ? `, and the fuel benefit adds ${gbp(r.fuelBenefit)} of taxable income.` : '.');
+  }
+  document.querySelectorAll('#cc-form input').forEach((i) => i.addEventListener('input', render));
+  render();
+</script>

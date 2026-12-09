@@ -8,6 +8,16 @@
       "permanent": false
     },
     {
+      "source": "/infozone/payslip-calculator",
+      "destination": "/payslip-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/infozone/scotland-payslip-calculator",
+      "destination": "/payslip-calculator",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

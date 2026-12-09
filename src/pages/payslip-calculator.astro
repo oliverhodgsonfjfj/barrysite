@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CalcNotes from '../components/CalcNotes.astro';
+import { site } from '../data/site';
+import { taxYear, payroll } from '../data/taxRates';
+import '../styles/calc.css';
+
+const title = `Payslip calculator ${taxYear.label}: take-home pay | Focus Accountancy`;
+const description = `Estimate your take-home pay for ${taxYear.label}: income tax, National Insurance, pension and student loan deductions, monthly or weekly, with Scottish rates included.`;
+const sources = [{ name: 'rates and thresholds for employers 2026 to 2027', href: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027' }];
+const plans = Object.entries(payroll.studentLoan.plans);
+---
+<Base title={title} description={description} current="/resources">
+  <PageHero eyebrow="Free calculator" title="Payslip calculator" intro={`Estimate your take-home pay for ${taxYear.label}, after income tax, National Insurance, pension and student loan.`} compact>
+    <p class="calc-back"><a href="/infozone#calculators">All calculators and forms</a></p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container calc" data-reveal>
+      <form class="calc__form" id="ps-form" onsubmit="return false">
+        <label class="calc__field">
+          <span>Pay before deductions</span>
+          <span class="calc__input calc__input--split"><span aria-hidden="true">£</span><input id="ps-pay" type="number" inputmode="decimal" min="0" step="100" value="35000" />
+            <select id="ps-unit" aria-label="Pay period"><option value="1">a year</option><option value="12">a month</option><option value="52">a week</option></select></span>
+        </label>
+        <fieldset class="calc__field">
+          <legend>How often you're paid</legend>
+          <div class="calc__choices">
+            <label><input type="radio" name="ps-freq" value="month" checked /><span>Monthly</span></label>
+            <label><input type="radio" name="ps-freq" value="week" /><span>Weekly</span></label>
+          </div>
+        </fieldset>
+        <label class="calc__field">
+          <span>Tax code</span>
+          <span class="calc__hint">On your payslip or P60. Leave as 1257L if you don't know it.</span>
+          <span class="calc__input"><input id="ps-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="1257L" /></span>
+        </label>
+        <label class="calc__check"><input id="ps-scot" type="checkbox" /><span>I pay Scottish income tax</span></label>
+        <label class="calc__field">
+          <span>Pension contribution</span>
+          <span class="calc__hint">Your own contribution as a share of pay. Leave at 0 if you don't pay in.</span>
+          <span class="calc__input"><input id="ps-pension" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0" /><span aria-hidden="true">%</span></span>
+        </label>
+        <label class="calc__field">
+          <span>Student loan</span>
+          <span class="calc__input"><select id="ps-loan"><option value="none">No student loan</option>{plans.map(([k, p]) => <option value={k}>{p.label}</option>)}</select></span>
+        </label>
+        <label class="calc__check"><input id="ps-pg" type="checkbox" /><span>I'm repaying a postgraduate loan</span></label>
+      </form>
+
+      <div aria-live="polite">
+        <p class="calc__verdict" id="ps-verdict"></p>
+        <table class="calc__table">
+          <thead><tr><th scope="col"></th><th scope="col" id="ps-period-head">Per month</th><th scope="col">Per year</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pay before deductions</th><td data-k="period.gross"></td><td data-k="year.gross"></td></tr>
+            <tr><th scope="row">Pension</th><td data-k="period.pension"></td><td data-k="year.pension"></td></tr>
+            <tr><th scope="row">Income tax</th><td data-k="period.tax"></td><td data-k="year.tax"></td></tr>
+            <tr><th scope="row">National Insurance</th><td data-k="period.ni"></td><td data-k="year.ni"></td></tr>
+            <tr><th scope="row">Student loan</th><td data-k="period.studentLoan"></td><td data-k="year.studentLoan"></td></tr>
+            <tr class="calc__total"><th scope="row">Take-home pay</th><td data-k="period.takeHome"></td><td data-k="year.takeHome"></td></tr>
+            <tr><th scope="row">Employer's National Insurance on top</th><td data-k="period.employerNi"></td><td data-k="year.employerNi"></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted calc__note" id="ps-detail"></p>
+        <p class="calc__cta"><a class="btn" href={site.bookMeeting}>Talk it through with us, free</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CalcNotes sources={sources}>
+    <li>You have one job, are paid the same amount every pay day and have been in it since the start of the tax year.</li>
+    <li>You're under State Pension age and pay standard National Insurance (category A).</li>
+    <li>Your pension is taken from pay before income tax but after National Insurance, which is how most workplace schemes run. Salary sacrifice and personal pensions work differently.</li>
+    <li>On the standard 1257L code, the personal allowance shrinks once pay goes over £100,000. With any other code we use the allowance in the code.</li>
+    <li>It reads the common tax codes: numbers with a letter (such as 1257L), K codes, 0T, BR, D0, D1 and NT, with an S or C prefix. Your real payslip can differ by a few pounds because payroll software rounds each pay day.</li>
+  </CalcNotes>
+</Base>
+
+<script>
+  import { payslip, type LoanPlan } from '../data/calculators';
+  const gbp = (n: number) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const el = (id: string) => document.getElementById(id)!;
+  const val = (id: string) => (el(id) as HTMLInputElement).value;
+  const num = (id: string) => Math.max(0, Number(val(id)) || 0);
+  const checked = (id: string) => (el(id) as HTMLInputElement).checked;
+
+  function render() {
+    const frequency = (document.querySelector('input[name="ps-freq"]:checked') as HTMLInputElement).value as 'month' | 'week';
+    const r = payslip({
+      annualGross: num('ps-pay') * Number(val('ps-unit')), frequency, taxCode: val('ps-code'), scottish: checked('ps-scot'),
+      pensionPercent: num('ps-pension'), loanPlan: val('ps-loan') as LoanPlan, postgraduateLoan: checked('ps-pg'),
+    }) as any;
+    const word = frequency === 'month' ? 'month' : 'week';
+    el('ps-period-head').textContent = 'Per ' + word;
+    document.querySelectorAll<HTMLElement>('.calc__table [data-k]').forEach((td) => {
+      const [side, key] = td.dataset.k!.split('.');
+      td.textContent = gbp(r[side][key]);
+    });
+    el('ps-verdict').textContent = r.year.gross === 0 ? 'Enter your pay to see what you take home.' : `You take home about ${gbp(r.period.takeHome)} a ${word}.`;
+    const notes: string[] = [];
+    if (!r.codeOk) notes.push("We couldn't read that tax code, so this uses 1257L.");
+    if (r.scottish) notes.push('Income tax uses Scottish rates.');
+    if (r.tapered) notes.push(`Your pay is over £100,000, so your personal allowance is reduced to ${'£' + Math.round(r.allowance).toLocaleString('en-GB')}.`);
+    el('ps-detail').textContent = notes.join(' ');
+  }
+  document.querySelectorAll('#ps-form input, #ps-form select').forEach((i) => { i.addEventListener('input', render); i.addEventListener('change', render); });
+  render();
+</script>

@@ -59,6 +59,7 @@ export const nav: NavItem[] = [
     { href: '/factsheets', label: 'Factsheets' },
     { href: '/tax-rates', label: 'Tax rates 2026/27' },
     { href: '/limited-company-calculator', label: 'Sole trader or Ltd calculator' },
+    { href: '/infozone#calculators', label: 'Tax calculators' },
     { href: '/infozone', label: 'Infozone' },
     { href: '/ir35', label: 'IR35' },
     { href: '/insurance', label: 'Insurance' },

@@ -1,5 +1,7 @@
 // Infozone: rebuilt from the old news.focusaccountancy.co.uk Joomla component (Nov 2026).
-// Forms link straight to GOV.UK. Calculators are still hosted by Informanagement and embedded in an iframe.
+// Forms link straight to GOV.UK. `calculators` are still hosted by Informanagement and embedded in an iframe;
+// `nativeCalculators` are our own pages (rates in taxRates.ts). The two Informanagement payslip calculators
+// were replaced by /payslip-calculator in Dec 2026 because they still showed 2025-26 rates.
 const gov = 'https://www.gov.uk/government/publications/';
 const calcBase = 'https://infozone.informanagement.co.uk/calculators/';
 
@@ -8,12 +10,19 @@ export type FormLink = { code?: string; name: string; href: string };
 export type FormGroup = { title: string; forms: FormLink[] };
 
 export const calculators: Calculator[] = [
-  { slug: 'payslip-calculator', name: 'Payslip calculator', summary: 'Estimate the deductions on a monthly or weekly payslip.', src: `${calcBase}payslip1617.html`, height: 900 },
-  { slug: 'scotland-payslip-calculator', name: 'Scotland payslip calculator', summary: 'The same payslip estimate, using Scottish income tax rates.', src: `${calcBase}payslipscotland2020.html`, height: 900 },
   { slug: 'loan-calculator', name: 'Loan calculator', summary: 'Work out monthly repayments, total interest and the month-by-month balance.', src: `${calcBase}loan_calc.html`, height: 900 },
   { slug: 'pension-calculator', name: 'Pension calculator', summary: 'Work out what you would need to save for the pension income you want.', src: `${calcBase}pension_calc.html`, height: 500 },
   { slug: 'savings-calculator', name: 'Savings calculator', summary: 'Work out what you need to save, allowing for inflation.', src: `${calcBase}savings_calc.html`, height: 300 },
   { slug: 'vat-registration-threshold', name: 'VAT registration threshold', summary: 'Track rolling 12-month turnover against the VAT registration threshold.', src: `${calcBase}vat_registration.html`, height: 700 },
+];
+
+export const nativeCalculators: { href: string; name: string; summary: string; cta?: string }[] = [
+  { href: '/limited-company-calculator', name: 'Sole trader or limited company?', summary: "Compare what you'd keep as a sole trader with what you'd keep through a limited company this tax year." },
+  { href: '/tax-rates', name: 'Tax rates 2026/27', summary: 'Income tax, dividends, National Insurance, corporation tax, capital gains and VAT on one page.', cta: 'See the rates' },
+  { href: '/payslip-calculator', name: 'Payslip calculator', summary: 'Estimate your take-home pay after tax, National Insurance, pension and student loan. Includes Scottish rates.' },
+  { href: '/company-car-tax-calculator', name: 'Company car tax', summary: 'Work out the benefit in kind on a company car, the tax the driver pays and the employer\'s National Insurance.' },
+  { href: '/corporation-tax-calculator', name: 'Corporation tax', summary: "Work out the corporation tax on your company's profit, including marginal relief." },
+  { href: '/inheritance-tax-calculator', name: 'Inheritance tax', summary: 'Estimate the inheritance tax on an estate and how much passes on.' },
 ];
 
 export const estateValuation = {

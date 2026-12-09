@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import { calculators, estateValuation, checkers, hmrcForms, companiesHouseForms, disclaimer, type FormGroup } from '../../data/infozone';
+import { calculators, nativeCalculators, estateValuation, checkers, hmrcForms, companiesHouseForms, disclaimer, type FormGroup } from '../../data/infozone';
 
 const title = 'Infozone: tax calculators and forms | Focus Accountancy';
 const description = 'Free tax calculators, HMRC and Companies House forms, and VAT and EORI number checkers, all in one place, from Focus Accountancy in Bristol.';
@@ -24,16 +24,13 @@ const formSections: { id: string; title: string; intro: string; groups: FormGrou
     <div class="container" data-reveal>
       <h2 id="calculators-title" class="page-section-title">Calculators</h2>
       <div class="cards cards--3">
-        <div class="card">
-          <h3 class="card__title">Sole trader or limited company?</h3>
-          <p>Compare what you'd keep as a sole trader with what you'd keep through a limited company this tax year.</p>
-          <p><a class="btn btn--outline btn--small" href="/limited-company-calculator">Open calculator</a></p>
-        </div>
-        <div class="card">
-          <h3 class="card__title">Tax rates 2026/27</h3>
-          <p>Income tax, dividends, National Insurance, corporation tax, capital gains and VAT on one page.</p>
-          <p><a class="btn btn--outline btn--small" href="/tax-rates">See the rates</a></p>
-        </div>
+        {nativeCalculators.map((c) => (
+          <div class="card">
+            <h3 class="card__title">{c.name}</h3>
+            <p>{c.summary}</p>
+            <p><a class="btn btn--outline btn--small" href={c.href}>{c.cta ?? 'Open calculator'}</a></p>
+          </div>
+        ))}
         {calculators.map((c) => (
           <div class="card">
             <h3 class="card__title">{c.name}</h3>

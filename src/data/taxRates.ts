@@ -177,3 +177,51 @@ export function compare(profit: number, extraCosts: number, leaveIn = 0): Compar
     },
   };
 }
+
+// ---------- Rates used by the calculators in src/data/calculators.ts ----------
+// Checked on GOV.UK on 9 Dec 2026. Sources:
+//  - Company car percentages: HMRC Employment Income Manual EIM24705, "Tax year 2026 to 2027" table.
+//  - Car fuel benefit multiplier: "Travel - mileage and fuel rates and allowances" (updated 21 May 2026).
+//  - Payroll thresholds, Scottish PAYE bands, Class 1A rate, student loans:
+//    "Rates and thresholds for employers 2026 to 2027" (updated 1 Dec 2026).
+//  - Inheritance tax: gov.uk/inheritance-tax and "Work out and apply the residence nil rate band".
+
+export const companyCar = {
+  zeroEmission: 0.04,
+  // CO2 of 1 to 50 g/km: percentage depends on electric-only range in miles. [minimum range, percentage]
+  lowEmissionByRange: [[130, 0.04], [70, 0.07], [40, 0.1], [30, 0.14], [0, 0.16]] as [number, number][],
+  // 51 g/km and above. [minimum CO2, percentage]; from 75 g/km it rises 1 point per 5 g/km to the maximum.
+  bands: [[51, 0.17], [55, 0.18], [60, 0.19], [65, 0.2], [70, 0.21], [75, 0.21]] as [number, number][],
+  stepFrom: 75,
+  maximum: 0.37, // reached at 155 g/km
+  dieselSupplement: 0.04, // not charged on diesels that meet RDE2 (Euro 6d)
+  capitalContributionCap: 5000,
+  fuelBenefitMultiplier: 29200,
+  class1ARate: 0.15,
+};
+
+export const payroll = {
+  month: { periods: 12, primaryThreshold: 1048, upperEarningsLimit: 4189, secondaryThreshold: 417 },
+  week: { periods: 52, primaryThreshold: 242, upperEarningsLimit: 967, secondaryThreshold: 96 },
+  // Scottish income tax on earnings: [top of band as taxable income, rate]
+  scottishBands: [[3967, 0.19], [16956, 0.2], [31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]] as [number, number][],
+  studentLoan: {
+    rate: 0.09,
+    plans: {
+      plan1: { label: 'Plan 1', month: 2241.66, week: 517.3 },
+      plan2: { label: 'Plan 2', month: 2448.75, week: 565.09 },
+      plan4: { label: 'Plan 4 (Scotland)', month: 2816.25, week: 649.9 },
+      plan5: { label: 'Plan 5', month: 2083.33, week: 480.76 },
+    },
+    postgraduate: { rate: 0.06, month: 1750, week: 403.84 },
+  },
+};
+
+export const inheritanceTax = {
+  nilRateBand: 325000,
+  residenceNilRateBand: 175000,
+  taperThreshold: 2000000, // residence band falls by £1 for every £2 of estate above this
+  rate: 0.4,
+  charityRate: 0.36,
+  charityShare: 0.1, // leave at least this share of the baseline amount to charity to get the lower rate
+};
