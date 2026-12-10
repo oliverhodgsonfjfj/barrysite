@@ -1,6 +1,7 @@
 {
-  "enabled": false,
-  "message": "",
-  "linkLabel": "Find out more",
-  "link": ""
+  "enabled": true,
+  "message": "🎄 Christmas hours: our office closes at midday on Thursday 24 December and reopens on Monday 4 January 2027. Happy holidays from all at Focus.",
+  "linkLabel": "Contact us",
+  "link": "/contact",
+  "endDate": "2027-01-04"
 }
