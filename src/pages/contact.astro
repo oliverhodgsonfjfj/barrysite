@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
+import HoursNotice from '../components/HoursNotice.astro';
 
 const title = 'Contact us | Focus Accountancy, Bristol';
 const description = 'Call 0117 290 0007, email team@focusaccountancy.co.uk, book a free 30-minute video call, or visit our Bristol office by appointment.';
@@ -25,6 +26,7 @@ const mapUrl = (o: { line1: string; town: string; postcode: string }) =>
             <dd>
               <a href={site.phoneHref}>{site.phone}</a>
               <span class="small muted">{site.hours}. We welcome calls from clients without the need for an appointment.</span>
+              <HoursNotice />
             </dd>
           </div>
           <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>

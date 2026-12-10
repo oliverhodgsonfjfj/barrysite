@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import HoursNotice from './HoursNotice.astro';
 
 interface Props {
   eyebrow?: string;
@@ -25,7 +26,7 @@ const {
       </p>
       <dl class="contact-details contact-details--dark">
         <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div><dt>Hours</dt><dd>{site.hours}</dd></div>
+        <div><dt>Hours</dt><dd>{site.hours}<HoursNotice dark /></dd></div>
         <div>
           <dt>Book a video call</dt>
           <dd>

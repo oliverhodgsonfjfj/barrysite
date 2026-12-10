@@ -1,0 +1,39 @@
+---
+// Holiday closure line under the opening hours (footer, contact page, contact band).
+// Edited in /keystatic → Contact details. Hidden at build and again in the browser once the end date passes.
+import { site } from '../data/site';
+
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const show = site.hoursNotice.trim() !== '' && (!site.hoursNoticeEnd || site.hoursNoticeEnd >= today);
+---
+{show && (
+  <span class:list={['hours-notice', { 'hours-notice--dark': dark }]} data-hours-end={site.hoursNoticeEnd}>
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 12.5 8H10l3 4.5H3L6 8H3.5z" fill="currentColor"/><rect x="7" y="12.5" width="2" height="2" fill="currentColor"/></svg>
+    {site.hoursNotice}
+  </span>
+)}
+
+<script>
+  import { onPage } from '../lib/on-page';
+  onPage(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    document.querySelectorAll<HTMLElement>('.hours-notice[data-hours-end]').forEach((el) => {
+      const end = el.dataset.hoursEnd;
+      if (end && end < today) el.remove();
+    });
+  });
+</script>
+
+<style>
+  .hours-notice {
+    display: flex; align-items: flex-start; gap: 0.45rem;
+    margin-top: 0.45rem; padding: 0.45rem 0.7rem; border-radius: 10px;
+    background: var(--sage-2); color: var(--green-ink);
+    font-size: 0.86rem; font-weight: 600; line-height: 1.4;
+  }
+  .hours-notice svg { flex: none; margin-top: 0.15rem; color: var(--green); }
+  .hours-notice--dark { background: rgb(185 226 160 / 0.14); color: #fff; }
+  .hours-notice--dark svg { color: #b9e2a0; }
+</style>

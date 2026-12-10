@@ -122,6 +122,15 @@ export default config({
       format: { data: 'json' },
       schema: {
         enabled: fields.checkbox({ label: 'Show on the website', defaultValue: false }),
+        title: fields.text({ label: 'Heading', description: 'Optional, e.g. “Christmas opening hours”. Shown in the green script font.' }),
+        items: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Label', description: 'e.g. Closing' }),
+            value: fields.text({ label: 'Detail', description: 'e.g. Midday, Thursday 24 December' }),
+          }),
+          { label: 'Key dates', itemLabel: (p) => `${p.fields.label.value}: ${p.fields.value.value}` },
+        ),
+        image: fields.text({ label: 'Picture', description: 'Optional. A square image in public/img/promo, e.g. /img/promo/christmas-2026.jpg' }),
         message: fields.text({
           label: 'Message',
           description: 'One short line, e.g. “Self Assessment deadline is 31 January. Get your return in early.”',
@@ -140,6 +149,11 @@ export default config({
         phone: fields.text({ label: 'Phone number', validation: { isRequired: true } }),
         email: fields.text({ label: 'Email address', validation: { isRequired: true } }),
         hours: fields.text({ label: 'Opening hours', validation: { isRequired: true } }),
+        hoursNotice: fields.text({
+          label: 'Holiday hours note',
+          description: 'Optional. Shown under the opening hours, e.g. “Christmas: closed from midday Thursday 24 December, back Monday 4 January 2027.”',
+        }),
+        hoursNoticeEnd: fields.date({ label: 'Hide the note after', description: 'Optional. The note disappears after this date.' }),
       },
     }),
   },

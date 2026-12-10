@@ -1,24 +1,39 @@
 ---
-// Promotion bar, edited in the site editor (/keystatic → Promotion bar). Sits at the bottom of the
-// screen so it never fights the fixed header. Visitors can close it; it stays closed until the message changes.
+// Announcement card, edited in the site editor (/keystatic → Promotion bar). Floats bottom-left on desktop
+// (the Book button owns bottom-right) and across the bottom on phones. Visitors can close it; it stays
+// closed until the message changes. Title, image and the date rows are optional.
 import promoData from '../data/promotion.json';
 
 // Keystatic leaves optional fields out of the file when they're empty.
-const promo = promoData as { enabled: boolean; message: string; linkLabel?: string; link?: string; endDate?: string | null };
+const promo = promoData as {
+  enabled: boolean; message: string; title?: string; image?: string;
+  items?: { label: string; value: string }[];
+  linkLabel?: string; link?: string; endDate?: string | null;
+};
 
 const today = new Date().toISOString().slice(0, 10);
 const show = promo.enabled && promo.message.trim() !== '' && (!promo.endDate || promo.endDate >= today);
 const external = /^https?:\/\//.test(promo.link || '');
-const key = `promo:${promo.message}`;
+const key = `promo:${promo.title || ''}:${promo.message}`;
+const items = (promo.items || []).filter((i) => i.label && i.value);
 ---
 {show && (
-  <aside class="promo" data-promo-key={key} data-promo-end={promo.endDate || ''} aria-label="Announcement" hidden>
-    <p class="promo__msg">{promo.message}</p>
-    {promo.link && (
-      <a class="promo__btn" href={promo.link} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
-        {promo.linkLabel || 'Find out more'}
-      </a>
-    )}
+  <aside class:list={['promo', { 'promo--image': promo.image }]} data-promo-key={key} data-promo-end={promo.endDate || ''} aria-label={promo.title || 'Announcement'} hidden>
+    {promo.image && <img class="promo__img" src={promo.image} alt="" width="160" height="160" loading="lazy" />}
+    <div class="promo__body">
+      {promo.title && <p class="promo__title">{promo.title}</p>}
+      {items.length > 0 && (
+        <dl class="promo__items">
+          {items.map((i) => (<div><dt>{i.label}</dt><dd>{i.value}</dd></div>))}
+        </dl>
+      )}
+      <p class="promo__msg">{promo.message}</p>
+      {promo.link && (
+        <a class="promo__btn" href={promo.link} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+          {promo.linkLabel || 'Find out more'}
+        </a>
+      )}
+    </div>
     <button class="promo__close" type="button" aria-label="Close announcement">
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
     </button>
@@ -47,33 +62,49 @@ const key = `promo:${promo.message}`;
 
 <style>
   .promo {
-    position: fixed; z-index: 35; left: 50%; bottom: 16px; transform: translateX(-50%);
-    width: min(760px, calc(100% - 32px));
-    display: flex; align-items: center; gap: 0.75rem 1rem;
-    padding: 0.7rem 0.7rem 0.7rem 1.25rem;
+    position: fixed; z-index: 35; left: 24px; bottom: 24px;
+    width: min(440px, calc(100% - 48px));
+    display: flex; align-items: stretch;
     background: var(--green-ink); color: #fff;
-    border-radius: 999px; box-shadow: 0 12px 32px -12px rgb(10 43 0 / 0.45);
-    animation: promo-in 0.35s ease-out both;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(185 226 160 / 0.18), 0 22px 44px -16px rgb(10 43 0 / 0.55);
+    animation: promo-in 0.45s var(--ease, ease-out) both;
   }
   .promo[hidden] { display: none; }
-  .promo__msg { flex: 1; margin: 0; font-size: 0.95rem; line-height: 1.4; color: #fff; }
+  .promo__img { flex: none; width: 128px; height: auto; object-fit: cover; }
+  .promo__body { flex: 1; min-width: 0; padding: 1rem 2.6rem 1.05rem 1.15rem; }
+  .promo__title {
+    margin: 0 0 0.55rem; font-family: 'Dancing Script', cursive; font-weight: 600;
+    font-size: 1.55rem; line-height: 1.1; color: #b9e2a0;
+  }
+  .promo__items { display: grid; gap: 0.35rem; margin: 0 0 0.6rem; }
+  .promo__items div { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; gap: 0.5rem; }
+  .promo__items dt {
+    font-size: 0.7rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(185 226 160 / 0.85);
+  }
+  .promo__items dd { margin: 0; font-weight: 600; font-size: 0.95rem; line-height: 1.3; color: #fff; }
+  .promo__msg { margin: 0; font-size: 0.84rem; line-height: 1.45; color: rgb(255 255 255 / 0.72); }
+  .promo:not(.promo--image) .promo__msg { color: #fff; font-size: 0.95rem; }
   .promo__btn {
-    flex: none; padding: 0.5rem 1rem; border-radius: 999px;
-    background: #b9e2a0; color: var(--green-ink); font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap;
+    display: inline-block; margin-top: 0.75rem; padding: 0.45rem 0.95rem; border-radius: 999px;
+    background: #b9e2a0; color: var(--green-ink); font-weight: 600; font-size: 0.88rem; text-decoration: none;
   }
   .promo__btn:hover { background: #fff; color: var(--green-ink); }
   .promo__close {
-    flex: none; display: grid; place-items: center; width: 34px; height: 34px;
-    border: 0; border-radius: 50%; background: transparent; color: rgb(255 255 255 / 0.75); cursor: pointer;
+    position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px;
+    border: 0; border-radius: 50%; background: transparent; color: rgb(255 255 255 / 0.7); cursor: pointer;
   }
   .promo__close:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
   .promo__close:focus-visible, .promo__btn:focus-visible { outline: 2px solid #b9e2a0; outline-offset: 2px; }
   @media (max-width: 600px) {
-    .promo { flex-wrap: wrap; border-radius: 18px; padding: 0.9rem 0.6rem 0.9rem 1.1rem; }
-    .promo__msg { flex-basis: calc(100% - 50px); }
-    .promo__close { order: 2; }
-    .promo__btn { order: 3; }
+    .promo { left: 12px; right: 12px; bottom: 12px; width: auto; border-radius: 18px; }
+    .promo__img { width: 92px; }
+    .promo__body { padding: 0.8rem 2.4rem 0.85rem 0.95rem; }
+    .promo__title { font-size: 1.35rem; margin-bottom: 0.4rem; }
+    .promo__items div { grid-template-columns: 3.6rem 1fr; }
+    .promo__items dd { font-size: 0.88rem; }
+    .promo__msg { display: none; }
   }
-  @keyframes promo-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+  @keyframes promo-in { from { opacity: 0; transform: translateY(14px); } }
   @media (prefers-reduced-motion: reduce) { .promo { animation: none; } }
 </style>

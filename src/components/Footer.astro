@@ -6,6 +6,7 @@ import fsb from '../assets/badges/fsb.png';
 import freeagentGold from '../assets/badges/freeagent-gold-partner.png';
 import accredited from '../assets/badges/freeagent-accredited-2025.jpg';
 import { site } from '../data/site';
+import HoursNotice from '../components/HoursNotice.astro';
 
 const ro = site.registeredOffice;
 const year = new Date().getFullYear();
@@ -26,6 +27,7 @@ const cols = [
           <a href={site.phoneHref}>{site.phone}</a><br />
           <a href={`mailto:${site.email}`}>{site.email}</a><br />
           <span class="muted">{site.hours}</span>
+          <HoursNotice dark />
         </p>
       </div>
       {cols.map((c) => (

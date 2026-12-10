@@ -9,6 +9,9 @@ export const site = {
   phoneHref: `tel:${contact.phone.replace(/\s+/g, '').replace(/^0/, '+44')}`,
   email: contact.email,
   hours: contact.hours,
+  // Holiday closure line shown under the hours (HoursNotice.astro) until hoursNoticeEnd.
+  hoursNotice: (contact as { hoursNotice?: string }).hoursNotice || '',
+  hoursNoticeEnd: (contact as { hoursNoticeEnd?: string | null }).hoursNoticeEnd || '',
   // Every 'book a meeting' CTA goes here: a chooser for Barry's, Greg's and Maria's diaries.
   bookMeeting: '/book-a-meeting',
   portal: 'https://manager.brightsg.com/signin',
