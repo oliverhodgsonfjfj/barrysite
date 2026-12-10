@@ -9,6 +9,7 @@ import WhoWeWorkWith from '../components/react/WhoWeWorkWith';
 import Overview from '../components/react/Overview';
 import TeamCards from '../components/ui/team-cards';
 import VideoReviews from '../components/VideoReviews.astro';
+import SelfAssessmentProgress from '../components/SelfAssessmentProgress.astro';
 import hero from '../assets/hero-bristol.jpg';
 import freeagentGold from '../assets/badges/freeagent-gold-partner.png';
 import acca from '../assets/badges/acca.png';
@@ -85,6 +86,9 @@ const schema = {
     secondaryLabel="Find your plan"
     secondaryHref="/pricing#plan-finder"
   />
+
+  <!-- Self Assessment progress (Barry, Dec 2026): numbers in src/data/selfAssessment.json -->
+  <SelfAssessmentProgress />
 
   <!-- Why Focus: Barry's differentiators (25 Nov 2026). Old home page is tagged before-real-photos-2026-11-25. -->
   <section class="section section--tight why-x" aria-labelledby="why-title">

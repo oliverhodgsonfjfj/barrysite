@@ -35,7 +35,7 @@ export default config({
     brand: { name: 'Focus Accountancy', mark: Mark },
     navigation: {
       Content: ['blog'],
-      Website: ['promotion', 'contact', 'reviews'],
+      Website: ['promotion', 'selfAssessment', 'contact', 'reviews'],
     },
   },
   collections: {
@@ -131,6 +131,21 @@ export default config({
         linkLabel: fields.text({ label: 'Button text', defaultValue: 'Find out more' }),
         link: fields.text({ label: 'Button link', description: 'A page on the site, e.g. /making-tax-digital, or a full web address.' }),
         endDate: fields.date({ label: 'Hide after', description: 'Optional. The bar disappears after this date.' }),
+      },
+    }),
+    selfAssessment: singleton({
+      label: 'Self Assessment progress',
+      path: 'src/data/selfAssessment',
+      format: { data: 'json' },
+      schema: {
+        enabled: fields.checkbox({ label: 'Show on the home page', defaultValue: true }),
+        taxYear: fields.text({ label: 'Tax year', description: 'e.g. 2025/26' }),
+        deadline: fields.text({ label: 'Deadline', description: 'e.g. 31 January 2027' }),
+        total: fields.integer({ label: 'Total client returns', validation: { min: 1 } }),
+        filed: fields.integer({ label: 'Filed with HMRC', validation: { min: 0 } }),
+        awaitingSignature: fields.integer({ label: 'Finished, waiting for a signature', validation: { min: 0 } }),
+        updated: fields.date({ label: 'Figures as of' }),
+        hideAfter: fields.date({ label: 'Hide after', description: 'The section disappears after this date.' }),
       },
     }),
     contact: singleton({

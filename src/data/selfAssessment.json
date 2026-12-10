@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "taxYear": "2025/26",
+  "deadline": "31 January 2027",
+  "total": 270,
+  "filed": 232,
+  "awaitingSignature": 9,
+  "updated": "2026-12-10",
+  "hideAfter": "2027-01-31"
+}

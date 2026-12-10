@@ -1,0 +1,88 @@
+---
+// Self Assessment progress, one dot per client return. Numbers live in src/data/selfAssessment.json
+// (/keystatic → Self Assessment progress). Hidden after hideAfter, at build and in the browser.
+import sa from '../data/selfAssessment.json';
+
+const data = sa as {
+  enabled: boolean; taxYear: string; deadline: string; total: number; filed: number;
+  awaitingSignature: number; updated: string; hideAfter?: string | null;
+};
+const today = new Date().toISOString().slice(0, 10);
+const show = data.enabled && data.total > 0 && (!data.hideAfter || data.hideAfter >= today);
+
+const filed = Math.min(data.filed, data.total);
+const ready = Math.min(data.awaitingSignature, data.total - filed);
+const todo = data.total - filed - ready;
+const pct = Math.round((filed / data.total) * 100);
+const updated = new Date(`${data.updated}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const lead = `Self Assessment for ${data.taxYear} is due by ${data.deadline}. ${pct}% of our clients’ returns are now with HMRC` +
+  (ready > 0 ? `, and another ${ready} ${ready === 1 ? 'is' : 'are'} finished and just waiting for a signature.` : '.');
+const dots = Array.from({ length: data.total }, (_, i) => (i < filed ? 'filed' : i < filed + ready ? 'ready' : 'todo'));
+---
+{show && (
+  <section class="section section--tight sap" aria-labelledby="sap-title" data-hide-after={data.hideAfter || ''}>
+    <div class="container sap__wrap" data-reveal>
+      <div class="sap__head">
+        <h2 id="sap-title"><span class="sap__num">{filed}</span> of our clients’ {data.total} tax returns are already filed</h2>
+        <p class="sap__lead">{lead}</p>
+        <p class="sap__updated">Updated {updated}</p>
+      </div>
+      <figure class="sap__chart">
+        <div class="sap__dots" role="img" aria-label={`${filed} filed, ${ready} ready to sign, ${todo} still to file, out of ${data.total} returns`}>
+          {dots.map((d, i) => <span class={`sap__dot sap__dot--${d}`} style={`--d:${i}`} />)}
+        </div>
+        <figcaption class="sap__key">
+          <span><i class="sap__dot sap__dot--filed" />Filed <b>{filed}</b></span>
+          {ready > 0 && <span><i class="sap__dot sap__dot--ready" />Ready to sign <b>{ready}</b></span>}
+          <span><i class="sap__dot sap__dot--todo" />Still to file <b>{todo}</b></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+)}
+
+<script>
+  import { onPage } from '../lib/on-page';
+  onPage(() => {
+    const el = document.querySelector<HTMLElement>('.sap[data-hide-after]');
+    const end = el?.dataset.hideAfter;
+    if (el && end && end < new Date().toISOString().slice(0, 10)) el.remove();
+  });
+</script>
+
+<style>
+  .sap { border-bottom: 1px solid var(--line); }
+  .sap__wrap { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .sap__head h2 { margin: 0 0 1rem; text-wrap: balance; }
+  .sap__num { color: var(--green); font-variant-numeric: tabular-nums; }
+  .sap__lead { margin: 0 0 0.75rem; color: var(--ink-2); max-width: 44ch; text-wrap: pretty; }
+  .sap__updated { margin: 0; font-size: 0.85rem; color: var(--ink-3); }
+
+  .sap__chart { margin: 0; }
+  .sap__dots { display: grid; grid-template-columns: repeat(27, 1fr); gap: clamp(4px, 0.6vw, 7px); }
+  .sap__dot { display: block; aspect-ratio: 1; border-radius: 50%; }
+  .sap__dot--filed { background: var(--green); }
+  .sap__dot--ready { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(--green-mid); }
+  .sap__dot--todo { box-shadow: inset 0 0 0 1.5px var(--line-2); }
+  .sap__key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-size: 0.9rem; color: var(--ink-2); }
+  .sap__key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .sap__key .sap__dot { width: 12px; }
+  .sap__key b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+  /* One moment: the dots fill in order when the section scrolls into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .sap__dots .sap__dot { opacity: 0; transform: scale(0.4); }
+    :global(html.js) .is-visible .sap__dots .sap__dot {
+      opacity: 1; transform: none;
+      transition: opacity 0.35s ease-out, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--d) * 3ms + 150ms);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .sap__wrap { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+  @media (max-width: 520px) {
+    .sap__dots { grid-template-columns: repeat(18, 1fr); }
+  }
+</style>
