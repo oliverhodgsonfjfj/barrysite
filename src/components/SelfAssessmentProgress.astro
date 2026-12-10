@@ -1,40 +1,40 @@
 ---
-// Self Assessment progress, one dot per client return. Numbers live in src/data/selfAssessment.json
+// Self Assessment progress as percentages, one dot per 1%. Barry doesn't want client counts shown
+// (Dec 2026), so only percentages are stored. Edit in src/data/selfAssessment.json
 // (/keystatic → Self Assessment progress). Hidden after hideAfter, at build and in the browser.
 import sa from '../data/selfAssessment.json';
 
 const data = sa as {
-  enabled: boolean; taxYear: string; deadline: string; total: number; filed: number;
-  awaitingSignature: number; updated: string; hideAfter?: string | null;
+  enabled: boolean; taxYear: string; deadline: string; filedPercent: number; readyPercent: number;
+  updated: string; hideAfter?: string | null;
 };
 const today = new Date().toISOString().slice(0, 10);
-const show = data.enabled && data.total > 0 && (!data.hideAfter || data.hideAfter >= today);
+const show = data.enabled && (!data.hideAfter || data.hideAfter >= today);
 
-const filed = Math.min(data.filed, data.total);
-const ready = Math.min(data.awaitingSignature, data.total - filed);
-const todo = data.total - filed - ready;
-const pct = Math.round((filed / data.total) * 100);
+const filed = Math.max(0, Math.min(100, Math.round(data.filedPercent)));
+const ready = Math.max(0, Math.min(100 - filed, Math.round(data.readyPercent)));
+const todo = 100 - filed - ready;
 const updated = new Date(`${data.updated}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const lead = `Self Assessment for ${data.taxYear} is due by ${data.deadline}. ${pct}% of our clients’ returns are now with HMRC` +
-  (ready > 0 ? `, and another ${ready} ${ready === 1 ? 'is' : 'are'} finished and just waiting for a signature.` : '.');
-const dots = Array.from({ length: data.total }, (_, i) => (i < filed ? 'filed' : i < filed + ready ? 'ready' : 'todo'));
+const lead = `Self Assessment for ${data.taxYear} is due by ${data.deadline}.` +
+  (ready > 0 ? ` Another ${ready}% are finished and just waiting for a signature.` : '');
+const dots = Array.from({ length: 100 }, (_, i) => (i < filed ? 'filed' : i < filed + ready ? 'ready' : 'todo'));
 ---
 {show && (
   <section class="section section--tight sap" aria-labelledby="sap-title" data-hide-after={data.hideAfter || ''}>
     <div class="container sap__wrap" data-reveal>
       <div class="sap__head">
-        <h2 id="sap-title"><span class="sap__num">{filed}</span> of our clients’ {data.total} tax returns are already filed</h2>
+        <h2 id="sap-title"><span class="sap__num">{filed}%</span> of our clients’ tax returns are already filed</h2>
         <p class="sap__lead">{lead}</p>
         <p class="sap__updated">Updated {updated}</p>
       </div>
       <figure class="sap__chart">
-        <div class="sap__dots" role="img" aria-label={`${filed} filed, ${ready} ready to sign, ${todo} still to file, out of ${data.total} returns`}>
+        <div class="sap__dots" role="img" aria-label={`${filed}% filed, ${ready}% ready to sign, ${todo}% still to file`}>
           {dots.map((d, i) => <span class={`sap__dot sap__dot--${d}`} style={`--d:${i}`} />)}
         </div>
         <figcaption class="sap__key">
-          <span><i class="sap__dot sap__dot--filed" />Filed <b>{filed}</b></span>
-          {ready > 0 && <span><i class="sap__dot sap__dot--ready" />Ready to sign <b>{ready}</b></span>}
-          <span><i class="sap__dot sap__dot--todo" />Still to file <b>{todo}</b></span>
+          <span><i class="sap__dot sap__dot--filed" />Filed <b>{filed}%</b></span>
+          {ready > 0 && <span><i class="sap__dot sap__dot--ready" />Ready to sign <b>{ready}%</b></span>}
+          <span><i class="sap__dot sap__dot--todo" />Still to file <b>{todo}%</b></span>
         </figcaption>
       </figure>
     </div>
@@ -59,7 +59,7 @@ const dots = Array.from({ length: data.total }, (_, i) => (i < filed ? 'filed' :
   .sap__updated { margin: 0; font-size: 0.85rem; color: var(--ink-3); }
 
   .sap__chart { margin: 0; }
-  .sap__dots { display: grid; grid-template-columns: repeat(27, 1fr); gap: clamp(4px, 0.6vw, 7px); }
+  .sap__dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: clamp(5px, 0.8vw, 10px); max-width: 600px; }
   .sap__dot { display: block; aspect-ratio: 1; border-radius: 50%; }
   .sap__dot--filed { background: var(--green); }
   .sap__dot--ready { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(--green-mid); }
@@ -75,7 +75,7 @@ const dots = Array.from({ length: data.total }, (_, i) => (i < filed ? 'filed' :
     :global(html.js) .is-visible .sap__dots .sap__dot {
       opacity: 1; transform: none;
       transition: opacity 0.35s ease-out, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      transition-delay: calc(var(--d) * 3ms + 150ms);
+      transition-delay: calc(var(--d) * 8ms + 150ms);
     }
   }
 
@@ -83,6 +83,6 @@ const dots = Array.from({ length: data.total }, (_, i) => (i < filed ? 'filed' :
     .sap__wrap { grid-template-columns: 1fr; gap: 1.75rem; }
   }
   @media (max-width: 520px) {
-    .sap__dots { grid-template-columns: repeat(18, 1fr); }
+    .sap__dots { grid-template-columns: repeat(10, 1fr); max-width: 320px; }
   }
 </style>
