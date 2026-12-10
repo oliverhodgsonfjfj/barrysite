@@ -122,15 +122,7 @@ export default config({
       format: { data: 'json' },
       schema: {
         enabled: fields.checkbox({ label: 'Show on the website', defaultValue: false }),
-        title: fields.text({ label: 'Heading', description: 'Optional, e.g. “Christmas opening hours”. Shown in the green script font.' }),
-        items: fields.array(
-          fields.object({
-            label: fields.text({ label: 'Label', description: 'e.g. Closing' }),
-            value: fields.text({ label: 'Detail', description: 'e.g. Midday, Thursday 24 December' }),
-          }),
-          { label: 'Key dates', itemLabel: (p) => `${p.fields.label.value}: ${p.fields.value.value}` },
-        ),
-        image: fields.text({ label: 'Picture', description: 'Optional. A square image in public/img/promo, e.g. /img/promo/christmas-2026.jpg' }),
+        title: fields.text({ label: 'Heading', description: 'Optional, e.g. “Christmas opening hours”. Shown in bold above the message.' }),
         message: fields.text({
           label: 'Message',
           description: 'One short line, e.g. “Self Assessment deadline is 31 January. Get your return in early.”',

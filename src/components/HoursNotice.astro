@@ -2,6 +2,7 @@
 // Holiday closure line under the opening hours (footer, contact page, contact band).
 // Edited in /keystatic → Contact details. Hidden at build and again in the browser once the end date passes.
 import { site } from '../data/site';
+import TreeMark from './TreeMark.astro';
 
 interface Props { dark?: boolean }
 const { dark = false } = Astro.props;
@@ -10,7 +11,7 @@ const show = site.hoursNotice.trim() !== '' && (!site.hoursNoticeEnd || site.hou
 ---
 {show && (
   <span class:list={['hours-notice', { 'hours-notice--dark': dark }]} data-hours-end={site.hoursNoticeEnd}>
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 12.5 8H10l3 4.5H3L6 8H3.5z" fill="currentColor"/><rect x="7" y="12.5" width="2" height="2" fill="currentColor"/></svg>
+    <TreeMark size={13} class="hours-notice__mark" />
     {site.hoursNotice}
   </span>
 )}
@@ -28,12 +29,12 @@ const show = site.hoursNotice.trim() !== '' && (!site.hoursNoticeEnd || site.hou
 
 <style>
   .hours-notice {
-    display: flex; align-items: flex-start; gap: 0.45rem;
-    margin-top: 0.45rem; padding: 0.45rem 0.7rem; border-radius: 10px;
-    background: var(--sage-2); color: var(--green-ink);
-    font-size: 0.86rem; font-weight: 600; line-height: 1.4;
+    display: flex; align-items: flex-start; gap: 0.5rem;
+    margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 10px;
+    background: var(--sage-2); color: var(--ink);
+    font-size: 0.875rem; font-weight: 500; line-height: 1.45; text-wrap: pretty;
   }
-  .hours-notice svg { flex: none; margin-top: 0.15rem; color: var(--green); }
-  .hours-notice--dark { background: rgb(185 226 160 / 0.14); color: #fff; }
-  .hours-notice--dark svg { color: #b9e2a0; }
+  .hours-notice :global(.hours-notice__mark) { flex: none; margin-top: 0.2rem; }
+  .hours-notice--dark { background: rgb(185 226 160 / 0.12); color: var(--on-dark); }
+  .hours-notice--dark :global(.hours-notice__mark path), .hours-notice--dark :global(.hours-notice__mark rect) { fill: var(--lime); }
 </style>

@@ -1,12 +1,7 @@
 {
   "enabled": true,
-  "title": "Christmas opening hours",
-  "message": "Thank you for your custom this year. Wishing you and yours the happiest of holidays.",
-  "items": [
-    { "label": "Closing", "value": "Midday, Thu 24 Dec" },
-    { "label": "Back", "value": "Mon 4 Jan 2027" }
-  ],
-  "image": "/img/promo/christmas-2026.jpg",
+  "title": "Closed for Christmas",
+  "message": "We close at midday on Thursday 24 December and reopen on Monday 4 January.",
   "linkLabel": "",
   "link": "",
   "endDate": "2027-01-04"
