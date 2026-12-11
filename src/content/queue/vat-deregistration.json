@@ -1,0 +1,102 @@
+{
+  "slug": "vat-deregistration",
+  "title": "VAT deregistration: when and how to cancel your registration",
+  "description": "You can cancel your VAT registration if turnover falls below £88,000. When you must cancel, whether it pays, the steps, and VAT on stock and equipment.",
+  "author": "Barry Adams",
+  "topics": [
+    "taxes",
+    "small-business"
+  ],
+  "kind": "new",
+  "source": "Focus SEO team",
+  "sourceRef": "",
+  "written": "2026-12-07",
+  "why": "It's the most-searched VAT topic on file that you don't have an article for, and it completes the set with your VAT threshold and re-registration guides. People asking this are deciding something and often want advice.",
+  "keyword": {
+    "term": "vat deregistration",
+    "volume": 2900,
+    "note": "DataForSEO (Google Ads, UK), pulled 18 Nov 2026 and already on file in the notes for the VAT re-registration article: 2,900 a month. No new keyword data was pulled for this draft because DataForSEO was not available on 7 Dec 2026. No ranking or difficulty data on file."
+  },
+  "checks": [
+    {
+      "status": "ok",
+      "claim": "Deregistration threshold £88,000; registration threshold £90,000",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. The search flagged that the gov.uk page showing £88,000 has not been updated for some time, and the Notice 700/11 supplement lists the same figure. The Autumn Budget article you approved says the VAT threshold did not change.",
+      "source": "https://www.gov.uk/register-for-vat/cancel-your-registration"
+    },
+    {
+      "status": "ok",
+      "claim": "Voluntary cancellation: HMRC must be satisfied taxable turnover in the next 12 months will be below the threshold",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through.",
+      "source": "https://www.gov.uk/hmrc-internal-manuals/vat-deregistration/vatdreg04100"
+    },
+    {
+      "status": "ok",
+      "claim": "Must cancel within 30 days if you stop trading, stop making taxable supplies or join a VAT group; a penalty may apply",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through.",
+      "source": "https://www.gov.uk/register-for-vat/cancel-your-registration"
+    },
+    {
+      "status": "check",
+      "claim": "A change of legal status or sale of the business means the registration is cancelled or transferred",
+      "note": "The gov.uk search confirmed these cases need a postal VAT7 where a new number is required. The article keeps it general and tells readers to talk to you first. Please check the wording suits how you advise.",
+      "source": "https://www.gov.uk/register-for-vat/cancel-your-registration"
+    },
+    {
+      "status": "check",
+      "claim": "Pricing illustration: £1,000 plus 20% VAT is £1,200; after deregistering you could charge £1,100",
+      "note": "Made-up illustration, not a client. The £1,100 is only an example of splitting the difference. Please check you are happy with it.",
+      "source": ""
+    },
+    {
+      "status": "ok",
+      "claim": "Voluntary cancellation date is the date HMRC receives the request or a later agreed date; it cannot be backdated",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through.",
+      "source": "https://www.gov.uk/government/publications/vat-notice-70011-cancelling-your-registration/vat-notice-70011-cancelling-your-registration"
+    },
+    {
+      "status": "ok",
+      "claim": "Cancel online or by post with form VAT7",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. The search suggested the online route has conditions (for example not being in a VAT group). The article does not list them.",
+      "source": "https://www.gov.uk/government/publications/vat-application-to-cancel-your-vat-registration-vat7"
+    },
+    {
+      "status": "ok",
+      "claim": "HMRC usually confirms within 40 working days; keep charging VAT until it confirms; stop charging VAT from the cancellation date",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. Please check the two instructions (keep charging until confirmed, stop from the cancellation date) read the way you explain them to clients.",
+      "source": "https://www.gov.uk/register-for-vat/cancel-your-registration"
+    },
+    {
+      "status": "ok",
+      "claim": "Final VAT return covers the period up to and including the cancellation date; keep VAT records for 6 years",
+      "note": "Checked on 7 Dec 2026 through a gov.uk-only search. The page itself could not be opened from the drafting environment, so please click through. The deadline for the final return was not confirmed, so the article does not give one.",
+      "source": "https://www.gov.uk/register-for-vat/cancel-your-registration"
+    },
+    {
+      "status": "check",
+      "claim": "VAT on stock and assets on hand is only due if it comes to more than £1,000",
+      "note": "gov.uk confirms you \"may have to account for VAT on any stocks and assets\" at cancellation, but the search did not return the £1,000 figure. Tagged [CONFIRM].",
+      "source": "https://www.gov.uk/government/publications/vat-notice-70011-cancelling-your-registration/vat-notice-70011-cancelling-your-registration"
+    },
+    {
+      "status": "check",
+      "claim": "VAT on late invoices can be reclaimed after cancellation with form VAT427",
+      "note": "Not confirmed by the gov.uk search on 7 Dec. Tagged [CONFIRM].",
+      "source": ""
+    },
+    {
+      "status": "check",
+      "claim": "FreeAgent VAT settings need the deregistration date",
+      "note": "Based on your 2021 re-registration post, which says the previous VAT period must be marked as de-registered with a date. FreeAgent's help pages could not be opened from the drafting environment.",
+      "source": ""
+    },
+    {
+      "status": "ok",
+      "claim": "VAT returns are included in Ltd Premium and Ltd Tax Boost",
+      "note": "From src/data/pricing.ts. No prices are quoted.",
+      "source": ""
+    }
+  ],
+  "html": "<p>You can ask HMRC to cancel your VAT registration if your taxable turnover falls below <strong>£88,000</strong>. You <em>must</em> cancel it, within 30 days, if you stop trading or stop making sales that VAT applies to. Either way, you apply online or with form VAT7, send a final VAT return, and may have to pay VAT on stock and equipment you still own.</p>\n<p>This guide covers when you can and must deregister, whether it's worth it, the steps, and what happens afterwards.</p>\n<h2>When you can cancel your VAT registration</h2>\n<p>You can ask to cancel if your taxable turnover drops below the deregistration threshold of £88,000. That's £2,000 under the £90,000 threshold for registering, so you don't flip in and out of VAT on a small change.</p>\n<p>It's about the year ahead, not the year behind. HMRC will want to be satisfied that your taxable turnover over the next 12 months will be below the threshold. The rules are on <a href=\"https://www.gov.uk/register-for-vat/cancel-your-registration\" target=\"_blank\" rel=\"noopener\">GOV.UK's cancel your VAT registration page</a>.</p>\n<p>Cancelling is a choice. You can stay registered at any turnover if it suits you.</p>\n<h2>When you must cancel</h2>\n<p>You have to cancel your registration if you're no longer eligible to be VAT registered. The usual reasons are:</p>\n<ul>\n<li>you stop trading</li>\n<li>you stop making sales that VAT applies to</li>\n<li>you join a VAT group</li>\n</ul>\n<p>You must tell HMRC within <strong>30 days</strong>. If you don't, you may be charged a penalty.</p>\n<p>A change of legal status, such as moving from sole trader to limited company, or selling the business, also affects your registration. It's cancelled or transferred, depending on the circumstances. Talk to us before you do either.</p>\n<h2>Should you deregister?</h2>\n<p>It depends mostly on who your customers are.</p>\n<figure class=\"ig\" aria-label=\"When deregistering tends to help and when it tends not to\"><p class=\"ig__kicker\">Worth it?</p><p class=\"ig__title\">Who you sell to makes the difference</p><div class=\"ig-compare\"><div class=\"ig-col ig-col--strong\"><p class=\"ig-col__head\">Deregistering tends to help if</p><ul><li>your customers are mostly the public or small businesses that can't reclaim VAT</li><li>you buy little that has VAT on it</li><li>your turnover is going to stay well under the threshold</li></ul></div><div class=\"ig-col\"><p class=\"ig-col__head\">Staying registered tends to help if</p><ul><li>your clients are VAT-registered businesses that reclaim what you charge</li><li>you reclaim a fair amount of VAT on your own costs</li><li>your turnover could climb back over £90,000</li></ul></div></div><figcaption class=\"ig__foot\"><span>General guide only. Your own figures decide it.</span><span class=\"ig__brand\">Focus Accountancy</span></figcaption></figure>\n<p><strong>If your customers can't reclaim VAT</strong>, the VAT you charge is a real cost to them. Say you charge £1,000 plus 20% VAT, so your customer pays £1,200. Once you've deregistered, you could charge £1,100. Your customer pays less and you keep more. The trade-off is that you can no longer reclaim VAT on what you buy.</p>\n<p><strong>If your clients are VAT-registered businesses</strong>, as most contractors' clients are, they reclaim the VAT you charge, so it costs them nothing. Deregistering saves them nothing and costs you the VAT you'd reclaim on your own software, equipment and fees.</p>\n<p><strong>If your turnover is hovering near the threshold</strong>, think twice. If it goes back over £90,000 you'll have to register again, and that's more work than staying put. Our guide on <a href=\"/post/how-to-re-register-for-vat\">how to re-register for VAT</a> explains what's involved.</p>\n<h2>How to cancel, step by step</h2>\n<ol>\n<li><strong>Pick your date.</strong> If you're cancelling by choice, the cancellation date is the date HMRC receives your request, or a later date you agree with them. You can't backdate it. If you've stopped trading, it's the date you stopped.</li>\n<li><strong>Apply.</strong> Cancel online through your VAT online account, or fill in form VAT7 and post it to HMRC.</li>\n<li><strong>Carry on as normal while you wait.</strong> Keep charging VAT and keeping VAT records until HMRC confirms the cancellation. HMRC says it usually confirms within 40 working days, though it can take longer at busy times.</li>\n<li><strong>Stop charging VAT from your cancellation date.</strong> HMRC's confirmation tells you the official date. From then on, your invoices mustn't show VAT.</li>\n<li><strong>Send your final VAT return.</strong> It covers the period up to and including your cancellation date.</li>\n<li><strong>Keep your VAT records for 6 years.</strong></li>\n</ol>\n<p>The full detail is in <a href=\"https://www.gov.uk/government/publications/vat-notice-70011-cancelling-your-registration/vat-notice-70011-cancelling-your-registration\" target=\"_blank\" rel=\"noopener\">HMRC's VAT Notice 700/11</a>.</p>\n<h2>VAT on stock and equipment you still own</h2>\n<p>This is the part people miss. When you cancel, you may have to account for VAT on stock and assets you still hold, such as equipment, a van or unsold goods, if you reclaimed VAT when you bought them. It goes on your final VAT return.</p>\n<p>You only have to do this if the VAT due on those items comes to more than £1,000 [CONFIRM: £1,000 limit for VAT on stock and assets at deregistration, and how the items are valued]. For a contractor with a laptop and a phone, that's unlikely. If you hold stock, vehicles or expensive kit, check before you choose your date.</p>\n<h2>After you've cancelled</h2>\n<ul>\n<li><strong>No more VAT returns.</strong> After your final return there's nothing more to file for VAT.</li>\n<li><strong>Late invoices.</strong> If a bill arrives after you've cancelled for something that relates to the time you were registered, you may still be able to reclaim the VAT using form VAT427 [CONFIRM: form VAT427 and its time limits].</li>\n<li><strong>Keep watching your turnover.</strong> If your taxable turnover goes back over £90,000 in any rolling 12 months, you must register again.</li>\n<li><strong>Update your bookkeeping.</strong> Your FreeAgent VAT settings need your deregistration date so it stops adding VAT to invoices. We'll show you how.</li>\n</ul>\n<figure class=\"ig ig--dark ig-cta\" aria-label=\"Not sure whether to deregister?\"><p class=\"ig__kicker\">VAT help</p><p class=\"ig__title\">Not sure whether to deregister?</p><p class=\"ig-cta__text\">We'll look at who you sell to, what you reclaim and where your turnover is heading, and tell you plainly whether cancelling is worth it. VAT returns are included in our Ltd Premium and Ltd Tax Boost plans.</p><p class=\"ig-cta__actions\"><a class=\"btn btn--light\" href=\"/book-a-meeting\">Book a free meeting</a> <a class=\"ig-cta__alt\" href=\"/pricing\">See our prices</a></p></figure>\n<h2>Questions people ask</h2>\n<h3>What is the VAT deregistration threshold?</h3>\n<p>£88,000. If your taxable turnover falls below that, you can ask HMRC to cancel your VAT registration.</p>\n<h3>Do I have to deregister if my turnover falls below £88,000?</h3>\n<p>No. It's optional. You only have to cancel if you stop trading, stop making sales that VAT applies to, or join a VAT group.</p>\n<h3>How long does VAT deregistration take?</h3>\n<p>HMRC says it usually confirms a cancellation within 40 working days, and it may take longer during busy periods. Keep charging VAT until you hear.</p>\n<h3>Can I backdate a VAT deregistration?</h3>\n<p>Not if you're cancelling by choice. The earliest date is the day HMRC receives your request.</p>\n<h3>Can I register for VAT again later?</h3>\n<p>Yes. If your turnover goes back over the registration threshold you must, and you can also register voluntarily. See <a href=\"/post/how-to-re-register-for-vat\">how to re-register for VAT</a>.</p>\n<p>If you're weighing up whether to cancel, we're happy to run the numbers with you. <a href=\"/book-a-meeting\">Book a free meeting</a> with Barry, Greg or Maria and we'll talk it through.</p>",
+  "words": 1107
+}
